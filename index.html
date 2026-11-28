@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLK Parts</title>
+<style>
+:root{
+  --bg:#ffffff; --bg2:#f6f7f9; --ink:#1f2933; --muted:#6b7785; --line:#e2e6ea;
+  --pill:#f1f3f6; --pill-hover:#e7ebf0; --accent:#1565c0; --accent-soft:#dceafc;
+  --ok:#1b7f3b; --ok-soft:#e3f4e8; --warn:#b45309; --warn-soft:#fdf1dc;
+  --hot:#e8590c; --shadow:0 24px 70px rgba(20,30,45,.34);
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --side:300px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12161b; --bg2:#0d1115; --ink:#e4e8ec; --muted:#8d98a5; --line:#283039;
+  --pill:#1d242c; --pill-hover:#252d37; --accent:#5ea2ef; --accent-soft:#1b2c42;
+  --ok:#5fd38a; --ok-soft:#14301f; --warn:#f0b35a; --warn-soft:#33270f;
+  --hot:#ff8a4c; --shadow:0 24px 70px rgba(0,0,0,.65); color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column}
+button{font:inherit;color:inherit}
+code,pre{font-family:var(--mono);font-size:13px}
+body.dragging{user-select:none}
+body.dragging.col{cursor:col-resize}
+
+/* ---------- header ---------- */
+.hdr{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--bg)}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;margin-right:auto}
+.logo svg{color:var(--accent);flex:none}
+.logo b{font-size:19px;letter-spacing:-.01em}
+.logo span{display:block;color:var(--muted);font-size:12.5px;line-height:1.2}
+.veh{display:flex;gap:4px;background:var(--pill);padding:4px;border-radius:11px;flex-wrap:wrap}
+.veh button{border:0;background:none;padding:6px 14px 6px 12px;border-radius:8px;text-align:left;cursor:pointer;line-height:1.25}
+.veh button:hover{background:var(--pill-hover)}
+.veh button b{display:block;font-size:14px;font-weight:650}
+.veh button span{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.veh button span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.veh button.ready span::before{background:var(--ok)}
+.veh button[aria-pressed="true"]{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.14);color:var(--accent)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.lang button{border:0;background:var(--bg);padding:6px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button:hover{color:var(--accent)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* ---------- search bar ---------- */
+.sbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.search{position:relative;flex:1 1 420px;max-width:720px}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:12px 40px 12px 46px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:17px;background:var(--bg);color:var(--ink)}
+.search input:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;width:30px;height:30px;border-radius:6px}
+.search .clr:hover{background:var(--pill)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 11px;cursor:pointer;font-size:13px}
+.chips button:hover{border-color:var(--accent);color:var(--accent)}
+.meta{color:var(--muted);font-size:12.5px;width:100%}
+.meta b{font-family:var(--mono);font-weight:500;color:var(--ink)}
+
+/* ---------- vùng trên: mở rộng / thu gọn ---------- */
+.top{position:relative;flex:none;z-index:5;background:var(--bg)}
+.tgl{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:34px;height:32px;cursor:pointer;color:var(--muted);display:grid;place-items:center;flex:none}
+.tgl:hover{border-color:var(--accent);color:var(--accent)}
+.tgl svg{transition:transform .15s}
+.top-grip{position:absolute;left:0;right:0;bottom:-6px;height:12px;cursor:ns-resize;z-index:6;touch-action:none}
+.top-grip::after{content:"";position:absolute;left:50%;top:4px;width:48px;height:4px;margin-left:-24px;border-radius:3px;background:var(--line);transition:background .15s}
+.top-grip:hover::after,body.dragging.row .top-grip::after{background:var(--accent)}
+body.dragging.row{cursor:ns-resize}
+.veh b em{font-style:normal}
+.top.compact{display:flex;align-items:center;gap:10px;padding:6px 14px;border-bottom:1px solid var(--line)}
+.top.compact .hdr,.top.compact .sbar{display:contents}
+.top.compact .logo{margin-right:0}
+.top.compact .logo>div{display:none}
+.top.compact .logo svg{width:24px;height:24px}
+.top.compact .search{order:1;flex:1 1 220px;max-width:none}
+.top.compact .search input{padding:7px 34px 7px 36px;font-size:15px;border-radius:8px}
+.top.compact .search svg{left:11px;width:16px;height:16px}
+.top.compact .chips,.top.compact .meta{display:none}
+.top.compact .veh{order:2;padding:3px;flex-wrap:nowrap}
+.top.compact .veh button{display:flex;align-items:center;gap:6px;padding:4px 10px}
+.top.compact .veh button b{font-size:13px;white-space:nowrap}
+.top.compact .veh button b em{display:none}
+.top.compact .veh button span{order:-1;font-size:0;gap:0}
+.top.compact .lang{order:3}
+.top.compact .lang button{padding:4px 9px;font-size:12.5px}
+.top.compact .tgl{order:4;width:30px;height:28px}
+.top.compact .tgl svg{transform:rotate(180deg)}
+
+/* ---------- layout ---------- */
+.app{flex:1;min-height:0;display:grid;grid-template-columns:var(--side) 8px minmax(0,1fr)}
+.app.nosb{grid-template-columns:minmax(0,1fr)}
+.app.nosb aside,.app.nosb .splitter{display:none}
+aside{overflow:auto;padding:16px 4px 40px 14px;min-width:0;border-right:0}
+.splitter{cursor:col-resize;position:relative;touch-action:none}
+.splitter::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:1px;background:var(--line)}
+.splitter:hover::after,body.dragging.col .splitter::after{background:var(--accent);width:3px;left:2px}
+.side-h{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--muted);margin:0 0 10px 6px}
+.tree{display:flex;flex-direction:column;gap:4px}
+.ti{display:flex;align-items:center;gap:5px;border-radius:7px;cursor:pointer;user-select:none;padding:5px 8px 5px 2px}
+.ti:hover{background:var(--pill-hover)}
+.ti .caret{width:22px;height:22px;flex:none;border:0;background:none;padding:0;cursor:pointer;color:var(--muted);display:grid;place-items:center;border-radius:4px;transition:transform .15s}
+.ti .caret.open{transform:rotate(90deg)}
+.ti .caret.none{visibility:hidden}
+.ti .code{font-family:var(--mono);color:var(--muted);font-size:12px;min-width:26px}
+.ti .lbl{flex:1;min-width:0}
+.ti .cnt{color:var(--muted);font-size:12px;margin-left:4px;white-space:nowrap}
+.ti.sel{background:var(--accent-soft);color:var(--accent)}
+.ti.sel .code,.ti.sel .cnt{color:var(--accent)}
+.ti.cat{background:var(--pill);padding:9px 10px 9px 6px;font-size:15px;font-weight:650}
+.ti.cat.sel{background:var(--accent-soft)}
+.ti.grp{font-weight:600;font-size:13.5px}
+.ti.sub,.ti.drw{font-size:13px}
+.kids{display:flex;flex-direction:column;gap:1px;margin:2px 0 6px 12px;padding-left:7px;border-left:1px solid var(--line)}
+
+main{overflow:auto;padding:20px 24px 60px;min-width:0}
+h2{font-size:24px;font-weight:600;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h2 small{color:var(--muted);font-size:15px;font-weight:400}
+h3{font-size:16px;font-weight:650;margin:26px 0 10px;display:flex;gap:10px;align-items:baseline}
+h3 .code{font-family:var(--mono);color:var(--muted);font-weight:400;font-size:13.5px}
+.crumbs{color:var(--muted);font-size:13px;margin-bottom:6px;display:flex;flex-wrap:wrap;gap:4px}
+.crumbs a,a.lk{color:var(--accent);text-decoration:none;cursor:pointer}
+.crumbs a:hover,a.lk:hover{text-decoration:underline}
+.lead{color:var(--muted);margin:10px 0 0;max-width:780px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+
+/* home */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:18px}
+.cat-tile{border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px;background:var(--bg)}
+.cat-tile h4{margin:0;font-size:17px}
+.cat-tile h4 a{color:inherit;text-decoration:none;cursor:pointer}
+.cat-tile h4 a:hover{color:var(--accent)}
+.cat-tile .st{color:var(--muted);font-size:13px;margin:2px 0 10px}
+.cat-tile .gl{display:flex;flex-wrap:wrap;gap:5px}
+.cat-tile .gl a{font-size:12.5px;background:var(--pill);border-radius:6px;padding:2px 8px;cursor:pointer;color:var(--ink);text-decoration:none}
+.cat-tile .gl a:hover{background:var(--accent-soft);color:var(--accent)}
+.cat-tile .gl a i{font-style:normal;font-family:var(--mono);color:var(--muted);margin-right:4px}
+.pending{max-width:760px;border:1px solid var(--line);border-radius:14px;padding:22px 24px;background:var(--bg2)}
+.pending h2{border:0;padding:6px 0 4px}
+.pending pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;white-space:pre-wrap;word-break:break-all}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:650;border-radius:999px;padding:3px 10px;background:var(--warn-soft);color:var(--warn)}
+
+/* search results */
+.rtable{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.rtable th,.rtable td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.rtable th{font-size:12px;color:var(--muted);font-weight:650;position:sticky;top:0;background:var(--bg);z-index:1}
+.rtable tbody tr{cursor:pointer}
+.rtable tbody tr:hover{background:var(--pill-hover)}
+.rtable tr.exact td{background:var(--accent-soft)}
+.rtable td.pnc{font-family:var(--mono);white-space:nowrap;color:var(--accent);font-weight:650}
+.rtable .sm,.sm{color:var(--muted);font-size:12.5px}
+.rtable tr.direct td{background:var(--ok-soft)}
+.more{margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--bg);display:flex;flex-direction:column;transition:box-shadow .15s,border-color .15s;text-align:left;padding:0}
+.card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(20,30,45,.12)}
+.card.last{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.card .th{aspect-ratio:1/1;background:#fff;display:grid;place-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.card .th img{max-width:100%;max-height:100%;object-fit:contain}
+.card .cap{padding:9px 11px 11px;font-size:13px}
+.card .cap b{display:block;font-weight:600;line-height:1.3}
+.card .cap span{color:var(--muted);font-size:12px}
+.card .badge2{color:var(--hot);font-weight:650}
+
+/* drawing */
+.dhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dhead h2{border:0;padding:0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tools .sep{width:1px;height:24px;background:var(--line);margin:0 4px}
+.tools label{font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:7px;padding:6px 12px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default;color:inherit;border-color:var(--line)}
+.btn.sm{padding:3px 10px;font-size:12.5px}
+select.btn{padding:5px 8px}
+.stage{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:auto;max-height:calc(100vh - var(--toph, 150px) - 140px)}
+.canvas{position:relative;margin:0 auto;line-height:0}
+.canvas img{width:100%;display:block}
+.num{position:absolute;transform:translate(-50%,-50%);padding:.04em .3em;line-height:1.05;
+  font:700 10px/1.05 system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:-.01em;
+  background:#fff;color:#111;border:1.5px solid #1565c0;border-radius:.3em;cursor:pointer;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(0,0,0,.15);transition:background .1s,color .1s}
+.num:hover,.num.on{background:#e8590c;border-color:#e8590c;color:#fff;z-index:2}
+.num.none{border-style:dashed;border-color:#9aa4ae;color:#6b7785}
+.hint{color:var(--muted);font-size:13px;margin:8px 2px 0}
+details.plist{margin-top:16px}
+details.plist summary{cursor:pointer;font-weight:600;padding:6px 0}
+table{border-collapse:collapse}
+.ptable{width:100%;margin-top:8px;font-size:14px}
+.ptable th,.ptable td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptable th{font-size:12px;color:var(--muted);font-weight:600}
+.ptable tbody tr{cursor:pointer}
+.ptable tbody tr:hover,.ptable tbody tr.on{background:var(--pill-hover)}
+td.mono,.mono{font-family:var(--mono)}
+td.mono{white-space:nowrap}
+
+/* ---------- part window (80%, resizable) ---------- */
+.scrim{position:fixed;inset:0;background:rgba(15,22,30,.38);z-index:40}
+.scrim[hidden]{display:none}
+.win{position:fixed;z-index:50;left:10vw;top:10vh;width:80vw;height:80vh;min-width:360px;min-height:280px;
+  background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.win[hidden]{display:none}
+.win:focus{outline:none}
+.win.max{left:0!important;top:0!important;width:100vw!important;height:100vh!important;border-radius:0}
+.win.max .rh{display:none}
+.rh{position:absolute;z-index:3;touch-action:none}
+.rh.n,.rh.s{left:10px;right:10px;height:8px;cursor:ns-resize}.rh.n{top:-4px}.rh.s{bottom:-4px}
+.rh.e,.rh.w{top:10px;bottom:10px;width:8px;cursor:ew-resize}.rh.e{right:-4px}.rh.w{left:-4px}
+.rh.ne,.rh.nw,.rh.se,.rh.sw{width:16px;height:16px}
+.rh.ne{top:-5px;right:-5px;cursor:nesw-resize}.rh.sw{bottom:-5px;left:-5px;cursor:nesw-resize}
+.rh.nw{top:-5px;left:-5px;cursor:nwse-resize}.rh.se{bottom:-5px;right:-5px;cursor:nwse-resize}
+.rh.se::after{content:"";position:absolute;right:8px;bottom:8px;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);opacity:.6}
+.win-h{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 16px;border-bottom:1px solid var(--line);cursor:move;user-select:none;touch-action:none;background:var(--pill);border-radius:12px 12px 0 0}
+.win.max .win-h{border-radius:0}
+.win-h .pos{background:var(--hot);color:#fff;font-weight:700;font-family:var(--mono);border-radius:7px;padding:3px 12px;font-size:18px}
+.win-h .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:14px}
+.win-h .t b{color:var(--ink);font-size:15px}
+.win-h .size{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.win-h .ib{border:1px solid transparent;background:none;border-radius:6px;width:34px;height:32px;cursor:pointer;font-size:17px;display:grid;place-items:center;color:var(--muted)}
+.win-h .ib:hover:not(:disabled){background:var(--bg);border-color:var(--line);color:var(--ink)}
+.win-h .ib:disabled{opacity:.35;cursor:default}
+.win-b{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);container-type:inline-size;overflow:hidden;border-radius:0 0 12px 12px}
+@container (max-width:760px){.win-b{grid-template-columns:1fr;grid-template-rows:36% 1fr}}
+.zv{position:relative;overflow:hidden;background:#fff;border-right:1px solid var(--line);cursor:grab;min-height:0}
+.zv img{position:absolute;max-width:none;pointer-events:none;user-select:none}
+.zv .ring{position:absolute;border:3px solid #e8590c;border-radius:8px;box-shadow:0 0 0 9999px rgba(255,255,255,.35);pointer-events:none}
+.zv .zh{position:absolute;left:8px;bottom:8px;font-size:12px;color:#6b7785;background:rgba(255,255,255,.9);padding:2px 8px;border-radius:5px}
+.zv .nodraw{position:absolute;inset:0;display:grid;place-items:center;color:#6b7785;font-size:14px;padding:20px;text-align:center}
+.det{overflow:auto;padding:4px 20px 24px;min-height:0}
+.pi{padding:16px 0 8px;border-bottom:1px solid var(--line)}
+.pi:last-child{border-bottom:0}
+.pi .pn{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent);letter-spacing:.02em}
+.pi .pn button{font:13px system-ui;border:1px solid var(--line);background:var(--pill);border-radius:6px;padding:4px 10px;cursor:pointer;color:var(--ink);letter-spacing:0}
+.pi .pn button:hover{border-color:var(--accent)}
+.pi .nm{font-weight:650;font-size:19px;margin-top:4px}
+.pi .inf{color:var(--muted);font-size:14.5px;margin-top:3px}
+.pi dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:10px 0 0;font-size:13.5px}
+.pi dt{color:var(--muted)}
+.pi dd{margin:0}
+dd.fn{font-size:13px;white-space:pre-wrap;word-break:break-word}
+details.used{margin-top:8px;font-size:13.5px}
+details.used summary{cursor:pointer;color:var(--accent)}
+details.used ul{margin:6px 0 0;padding-left:18px}
+details.used li{margin:2px 0}
+
+/* analysis blocks */
+.blk{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.blk h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.blk.gem{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));background:linear-gradient(180deg,var(--accent-soft),var(--bg) 120px)}
+.blk.gem .btn.on{font-weight:650;padding:8px 16px}
+.gem-row{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.gem-row .btn{flex:none}
+.gem-row .sm{flex:1 1 260px}
+.aib{background:var(--ok);color:#fff;border-radius:5px;padding:1px 7px;font-size:11px;letter-spacing:.04em}
+.loading{color:var(--muted);font-size:14px;display:flex;gap:9px;align-items:center}
+.loading::before{content:"";width:14px;height:14px;flex:none;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.offer{display:flex;gap:14px;align-items:flex-start}
+.offer img{width:92px;height:92px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;flex:none}
+.offer .br{font-weight:700;font-size:17px}
+.offer .usd{font-size:30px;font-weight:750;color:var(--ok);line-height:1.15}
+.offer .eur{font-size:12.5px;color:var(--muted)}
+.blk a{color:var(--accent);text-decoration:none;font-size:13.5px}
+.blk a:hover{text-decoration:underline}
+.foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:650;border-radius:4px;padding:1px 6px;vertical-align:1px}
+.tag.t1{background:#dcfce7;color:#166534}.tag.t2{background:#e0ecff;color:#1e40af}.tag.t3{background:#fef3c7;color:#92400e}.tag.t4{background:#fee2e2;color:#991b1b}
+.btable{width:100%;font-size:13px;margin-top:6px}
+.btable th,.btable td{text-align:left;padding:6px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+.btable th{font-size:11.5px;color:var(--muted);font-weight:650}
+.btable td.r,.btable th.r{text-align:right}.btable td.c,.btable th.c{text-align:center}
+.btable tr.best td{background:color-mix(in srgb,var(--ok) 12%,transparent);opacity:1}
+.blk details{margin-top:10px}
+.blk>details:first-child{margin-top:0}
+.blk summary{cursor:pointer;font-size:13.5px;color:var(--accent)}
+.src{font-size:13px;margin-top:10px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+
+@media (max-width:900px){
+  body{display:block;height:auto}
+  .app{grid-template-columns:minmax(0,1fr)!important}
+  .splitter{display:none}
+  aside{max-height:40vh;padding:12px 16px;border-bottom:1px solid var(--line)}
+  main{overflow:visible;padding:16px}
+  .hdr,.sbar{padding-left:16px;padding-right:16px}
+  .stage{max-height:none}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .rtable .hide-m{display:none}
+  .top.compact{flex-wrap:wrap}
+  .top.compact .search{order:5;flex-basis:100%}
+  .win{left:8px!important;top:8px!important;width:calc(100vw - 16px)!important;height:calc(100vh - 16px)!important}
+  .rh{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top" id="top">
+<header class="hdr">
+  <div class="logo" id="logo">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+    <div><b>GLK Parts</b><span id="sub"></span></div>
+  </div>
+  <nav class="veh" id="veh"></nav>
+  <div class="lang" id="lang" role="group" aria-label="Language / Ngôn ngữ">
+    <button type="button" data-lang="en">English</button><button type="button" data-lang="vi">Tiếng Việt</button>
+  </div>
+  <button type="button" class="tgl" id="ttgl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m6 15 6-6 6 6"/></svg></button>
+</header>
+<div class="sbar">
+  <div class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false">
+    <button class="clr" id="qclr" type="button" hidden>✕</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="meta" id="meta"></div>
+</div>
+<div class="top-grip" id="tgrip"></div>
+</div>
+<div class="app" id="app">
+  <aside>
+    <div class="side-h" id="sideh"></div>
+    <div class="tree" id="tree"></div>
+  </aside>
+  <div class="splitter" id="splitter"></div>
+  <main id="main"><div id="view"><div class="empty">…</div></div></main>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="win" id="win" hidden role="dialog" aria-modal="true" aria-labelledby="wt" tabindex="-1">
+  <div class="rh n" data-rh="n"></div><div class="rh s" data-rh="s"></div><div class="rh e" data-rh="e"></div><div class="rh w" data-rh="w"></div>
+  <div class="rh ne" data-rh="ne"></div><div class="rh nw" data-rh="nw"></div><div class="rh se" data-rh="se"></div><div class="rh sw" data-rh="sw"></div>
+  <div class="win-h" id="winh">
+    <span class="pos" id="wpos"></span>
+    <span class="t" id="wt"></span>
+    <span class="size" id="wsize"></span>
+    <button class="ib" id="wprev">‹</button>
+    <button class="ib" id="wnext">›</button>
+    <button class="ib" id="wreset">⤢</button>
+    <button class="ib" id="wmax">▢</button>
+    <button class="ib" id="wclose">✕</button>
+  </div>
+  <div class="win-b">
+    <div class="zv" id="zv"></div>
+    <div class="det" id="det"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="data/vehicles.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fix = s => String(s ?? "").replace(/\\'/g, "'");
+const normPos = p => /^\d+$/.test(String(p).trim()) ? String(+p) : String(p).trim();
+/* bỏ dấu tiếng Việt để tìm "ma phanh" cũng ra "má phanh" */
+const fold = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+const up = s => String(s || "").toUpperCase().trim();
+const nosp = s => String(s || "").replace(/[\s.\-]/g, "").toUpperCase();
+const store = {
+  get(k, d){ try { const v = localStorage.getItem("epc." + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v){ try { localStorage.setItem("epc." + k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------------- xe ---------------- */
+const VEHS = window.VEHICLES || [];
+const VEH = (() => {
+  const want = new URLSearchParams(location.search).get("v");
+  const v = VEHS.find(x => x.id === want) || VEHS.find(x => x.id === store.get("veh", "")) || VEHS.find(x => x.default) || VEHS[0];
+  if (v) store.set("veh", v.id);
+  return v || {id:"", name:"GLK", status:"pending"};
+})();
+const READY = VEHS.find(v => v.status === "ready");
+let C = null, VI = {};
+
+/* ---------------- ngôn ngữ giao diện / UI language ---------------- */
+const pl = (n, one, many) => `${n} ${n == 1 ? one : many}`;
+const I18N = {
+  en: {
+    sub:"Mercedes-Benz GLK (X204) parts finder", vReady:"Current data", vPending:"Data coming later",
+    searchPh:"Search part number (A 000 906 20 03) or part name…", searchPhPending:"No {name} catalog yet – enter a Mercedes OE number to look up prices",
+    examples:"Try:", exampleQs:["A0054209220","brake pad","shock absorber","headlamp"], clear:"Clear",
+    topCollapse:"Collapse the top bar (more room for content)", topExpand:"Expand the top bar",
+    topGrip:"Drag up to collapse, down to expand · double-click to toggle",
+    categories:"Categories", splitter:"Drag to resize · Double-click to reset",
+    wprev:"Previous number (←)", wnext:"Next number (→)", wreset:"Reset to 80% of the screen", wmax:"Maximize / restore", wclose:"Close (Esc)",
+    cat0:"Engine / Fuel / Tool", cat1:"Chassis / Driveline", cat2:"Body", cat3:"Electrical",
+    docTitle:"{name} – Parts finder",
+    meta:"{name} · VIN <b>{vin}</b> · Model <b>{model}</b> · Delivered <b>{date}</b> · <b>{d}</b> drawings · <b>{p}</b> parts",
+    metaPending:"{name} · catalog data will be added later",
+    noData:"Catalog file missing. Run <code>python scraper.py</code> first.",
+    home:"Browse by category", homeLead:"Type a part number or part name in the search box, or browse the categories and drawings. Click a part to open its window with reference prices and the AI brand recommendation.",
+    catStat:"{d} drawings · {p} parts",
+    pendingTitle:"{name}: catalog data will be added later",
+    pendingBody:"This generation is already set up in the app. Once its catalog has been scraped, search, drawings, prices and AI analysis work exactly as for the vehicle with data. Meanwhile you can enter a Mercedes OE number in the search box to look up reference prices (not filtered by vehicle).",
+    pendingHow:"How to add the data", pendingStep1:"Open the vehicle's “parts groups” page on catcar.info (Mercedes EPC), copy its URL, then run:",
+    pendingStep2:"Then set <code>\"status\": \"ready\"</code> and the kfzteile24 <code>ktypnr</code> for this vehicle in <code>data/vehicles.js</code>.",
+    goReady:"Open {name} (data available)",
+    resTitle:"Results for “{q}”", resParts:p => pl(p.n, "part number", "part numbers"), resDrawings:"Related drawings ({n})",
+    noResults:"No parts found.", more:"Show {n} more", thGroup:"Group", thWhere:"Drawing · pos.", moreLocs:"+{n} more",
+    directPn:"Look up {pn} directly", directSub:"Open the price & AI analysis window for this OE number",
+    noDrawingPn:"OE number entered directly – no drawing",
+    toggle:"Expand/collapse", drawingN:"Drawing {n}", drawingNof:"Drawing {n}/{of}",
+    partsN:p => pl(p.n, "part", "parts"), hits:p => pl(p.n, "match", "matches"),
+    noDrawings:"No drawings.", numSize:"Number size", zoomOut:"Zoom out", fit:"Fit", fitTitle:"Fit to frame", zoomIn:"Zoom in",
+    prevDrawing:"Previous drawing", nextDrawing:"Next drawing", drawingAlt:"Drawing",
+    hint:"Click a number on the drawing to open the part window.",
+    partsList:"Parts list ({n})", thPos:"Pos.", thPn:"Part number", thDesc:"Description", thQty:"Qty",
+    noPartsVin:"This drawing has no parts that apply to this vehicle (VIN).",
+    posN:"Position {n}", copy:"Copy", copied:"Copied {v}", dtPos:"Position", dtQty:"Quantity", dtNote:"Notes", dtVersion:"Version", dtGroup:"Group", dtVehicle:"Vehicle",
+    usedIn:"Also used in ({n})",
+    noPartPos:"No part at this position applies to this vehicle (usually a reference to another drawing).",
+    secPrice:"Reference prices · kfzteile24.de", priceLoading:"Looking up prices on kfzteile24…",
+    priceSum:"{n} products fit this vehicle · {b} brands · {lo} – {hi}", priceSumAll:"{n} products · {b} brands · {lo} – {hi} (not filtered by vehicle)",
+    vat:"incl. 19% VAT", fx:"1 EUR = {r} USD{d}",
+    tier1:"Genuine / OE supplier", tier2:"Premium aftermarket", tier3:"Mid-range", tier4:"Economy",
+    offline:"Cannot reach the price server. Double-click <code>run_server.bat</code> in the app folder (or run <code>python server.py</code>), then click Try again.",
+    kfzSearch:"Search on kfzteile24 ↗", adSearch:"Search on autodoc.de ↗", adNote:"(Autodoc blocks automated reading – open it to compare prices)",
+    kfzError:"Error querying kfzteile24 ({e}). ", kfzNone:"No replacement product found on kfzteile24 for this number. ",
+    cpBtn:"Copy question for AI", cpCopied:"Copied",
+    cpLead:"Copies a ready-made question about this part and the {b} brands above. Paste it into any AI (ChatGPT, Gemini, Copilot…) to have it rate each brand against genuine Mercedes-Benz quality.",
+    cpLeadNone:"No price list yet – copies a question asking an AI to find and rate equivalent brands for this OE number.",
+    cpDone:"Question copied – paste it into your AI (Ctrl+V).", cpFail:"Could not copy to the clipboard in this browser.",
+    retry:"Try again",
+    priceSecs:"({s} s)", priceSlow:"({s} s – kfzteile24 is responding slowly, please wait or use the link below)",
+    priceTimeout:"kfzteile24 did not respond within {s} seconds. Click Try again, or search directly on kfzteile24.",
+    kfzView:"View on kfzteile24 ↗",
+    brandTable:"Prices by brand ({n}) · cheapest first", thBrand:"Brand", thProduct:"Product",
+    thFrom:"Lowest price", thCount:"Items", thCheapestItem:"Cheapest item · delivery", thArticle:"Article no.", thPrice:"Price", thDelivery:"Delivery",    dataAt:"Prices as of {at}, incl. 19% German VAT. Only products found via the OE number are shown.",
+    zoomHint:"Scroll: zoom in/out · Drag: pan",
+    avail:[[/\s*weitere anzeigen\s*ausblenden\s*/gi," "],[/VERSAND HEUTE\s*/i,""],[/Sofort lieferbar/i,"In stock – ships now"],[/Lieferzeit:\s*/i,"Delivery "],[/Werktage?/i,"working days"],[/Wochen?/i,"weeks"],
+      [/Herstellereinschränkung:/gi,"Only if vehicle has OE part from:"],[/Einbauposition:/gi,"Fitting position:"],[/Vorderachse/gi,"front axle"],[/Hinterachse/gi,"rear axle"],
+      [/\bwahlweise:/gi,"optional:"],[/Fahrzeugausstattung:/gi,"Equipment:"],[/Fahrwerk:/gi,"Suspension:"],[/für Fahrzeuge mit/gi,"for vehicles with"],[/für Fahrzeuge ohne/gi,"for vehicles without"],
+      [/Standard Fahrwerk/gi,"standard suspension"],[/Sportfahrwerk/gi,"sports suspension"],[/Komfortfahrwerk/gi,"comfort suspension"],[/verstärkte[ms]? Fahrwerk/gi,"reinforced suspension"],
+      [/Schlechtwegeausführung/gi,"rough-road version"],[/erhöhter? Bodenfreiheit/gi,"increased ground clearance"],[/Niveauregulierung/gi,"level control"],
+      [/elektr\. Dämpferregulierung/gi,"electronic damper control"],[/OE-Nummer prüfen:/gi,"Check OE number:"],[/Technische Daten beachten:/gi,"Observe technical data:"],
+      [/Klimazonen:/gi,"Climate zones:"],[/für kalte Klimazonen/gi,"for cold climates"],[/nicht für Länderausführung:/gi,"not for country version:"],
+      [/\bvorne\b/gi,"front"],[/\bhinten\b/gi,"rear"],[/\blinks\b/gi,"left"],[/\brechts\b/gi,"right"],[/\bbeidseitig\b/gi,"both sides"],[/\boben\b/gi,"top"],[/\bunten\b/gi,"bottom"]],
+  },
+  vi: {
+    sub:"Tra cứu phụ tùng Mercedes-Benz GLK (X204)", vReady:"Dữ liệu hiện tại", vPending:"Cập nhật dữ liệu sau",
+    searchPh:"Tìm theo part number (A 000 906 20 03) hoặc tên phụ tùng…", searchPhPending:"Chưa có catalog {name} – nhập mã OE Mercedes để tra giá",
+    examples:"Thử:", exampleQs:["A0054209220","má phanh","giảm xóc","đèn pha"], clear:"Xoá",
+    topCollapse:"Thu gọn thanh trên (thêm chỗ cho nội dung)", topExpand:"Mở rộng thanh trên",
+    topGrip:"Kéo lên để thu gọn, kéo xuống để mở rộng · nhấp đúp để chuyển",
+    categories:"Danh mục", splitter:"Kéo để đổi độ rộng · Nhấp đúp để đặt lại",
+    wprev:"Số trước (←)", wnext:"Số sau (→)", wreset:"Đặt lại 80% màn hình", wmax:"Phóng to / thu nhỏ", wclose:"Đóng (Esc)",
+    cat0:"Động cơ / Nhiên liệu / Dụng cụ", cat1:"Khung gầm / Truyền động", cat2:"Thân vỏ", cat3:"Hệ thống điện",
+    docTitle:"{name} – Tra cứu phụ tùng",
+    meta:"{name} · VIN <b>{vin}</b> · Model <b>{model}</b> · Xuất xưởng <b>{date}</b> · <b>{d}</b> bản vẽ · <b>{p}</b> linh kiện",
+    metaPending:"{name} · dữ liệu catalog sẽ được cập nhật sau",
+    noData:"Thiếu file catalog. Chạy <code>python scraper.py</code> trước.",
+    home:"Duyệt theo danh mục", homeLead:"Gõ part number hoặc tên phụ tùng vào ô tìm kiếm, hoặc duyệt danh mục và bản vẽ. Bấm vào một linh kiện để mở cửa sổ có giá tham chiếu và đề xuất thương hiệu của AI.",
+    catStat:"{d} bản vẽ · {p} linh kiện",
+    pendingTitle:"{name}: dữ liệu catalog sẽ được cập nhật sau",
+    pendingBody:"Thế hệ xe này đã được cài sẵn trong ứng dụng. Khi có dữ liệu catalog, tìm kiếm, bản vẽ, giá và phân tích AI sẽ hoạt động giống như xe đã có dữ liệu. Trong lúc chờ, bạn vẫn có thể nhập mã OE Mercedes vào ô tìm kiếm để tra giá tham chiếu (không lọc theo xe).",
+    pendingHow:"Cách thêm dữ liệu", pendingStep1:"Mở trang “nhóm phụ tùng” của xe trên catcar.info (Mercedes EPC), copy URL rồi chạy:",
+    pendingStep2:"Sau đó trong <code>data/vehicles.js</code> đặt <code>\"status\": \"ready\"</code> và điền <code>ktypnr</code> (mã xe trên kfzteile24) cho xe này.",
+    goReady:"Mở {name} (đã có dữ liệu)",
+    resTitle:"Kết quả cho “{q}”", resParts:"{n} mã phụ tùng", resDrawings:"Bản vẽ liên quan ({n})",
+    noResults:"Không tìm thấy phụ tùng nào.", more:"Hiện thêm {n}", thGroup:"Nhóm", thWhere:"Bản vẽ · vị trí", moreLocs:"+{n} nơi khác",
+    directPn:"Tra trực tiếp mã {pn}", directSub:"Mở cửa sổ giá & phân tích AI cho mã OE này",
+    noDrawingPn:"Mã OE nhập trực tiếp – không có bản vẽ",
+    toggle:"Mở/đóng", drawingN:"Bản vẽ {n}", drawingNof:"Bản vẽ {n}/{of}",
+    partsN:"{n} chi tiết", hits:"{n} khớp",
+    noDrawings:"Không có bản vẽ.", numSize:"Cỡ số", zoomOut:"Thu nhỏ", fit:"Vừa", fitTitle:"Vừa khung", zoomIn:"Phóng to",
+    prevDrawing:"Bản vẽ trước", nextDrawing:"Bản vẽ sau", drawingAlt:"Bản vẽ",
+    hint:"Bấm vào số trên bản vẽ để mở cửa sổ linh kiện.",
+    partsList:"Danh sách linh kiện ({n})", thPos:"Vị trí", thPn:"Part number", thDesc:"Mô tả", thQty:"SL",
+    noPartsVin:"Bản vẽ này không có linh kiện áp dụng cho xe (VIN) này.",
+    posN:"Vị trí {n}", copy:"Copy", copied:"Đã copy {v}", dtPos:"Vị trí", dtQty:"Số lượng", dtNote:"Ghi chú", dtVersion:"Phiên bản", dtGroup:"Nhóm", dtVehicle:"Xe",
+    usedIn:"Còn dùng ở ({n})",
+    noPartPos:"Vị trí này không có linh kiện áp dụng cho xe này (thường là tham chiếu sang bản vẽ khác).",
+    secPrice:"Giá tham chiếu · kfzteile24.de", priceLoading:"Đang tra giá trên kfzteile24…",
+    priceSum:"{n} sản phẩm hợp với xe · {b} hãng · {lo} – {hi}", priceSumAll:"{n} sản phẩm · {b} hãng · {lo} – {hi} (không lọc theo xe)",
+    vat:"gồm VAT 19%", fx:"1 EUR = {r} USD{d}",
+    tier1:"Chính hãng / nhà cung cấp OE", tier2:"Aftermarket cao cấp", tier3:"Tầm trung", tier4:"Phổ thông",
+    offline:"Không kết nối được máy chủ giá. Nhấp đúp <code>run_server.bat</code> trong thư mục ứng dụng (hoặc chạy <code>python server.py</code>), rồi bấm Thử lại.",
+    kfzSearch:"Tìm trên kfzteile24 ↗", adSearch:"Tìm trên autodoc.de ↗", adNote:"(Autodoc chặn đọc tự động – mở để so giá)",
+    kfzError:"Lỗi khi tra kfzteile24 ({e}). ", kfzNone:"Không tìm thấy sản phẩm thay thế trên kfzteile24 cho mã này. ",
+    cpBtn:"Copy câu hỏi cho AI", cpCopied:"Đã copy",
+    cpLead:"Copy câu hỏi soạn sẵn về linh kiện này và {b} hãng ở trên. Dán vào AI bạn dùng (ChatGPT, Gemini, Copilot…) để nhờ đánh giá từng hãng so với hàng chính hãng Mercedes-Benz.",
+    cpLeadNone:"Chưa có bảng giá – copy câu hỏi nhờ AI tự tìm và đánh giá các hãng tương đương mã OE này.",
+    cpDone:"Đã copy câu hỏi – dán vào AI bạn dùng (Ctrl+V).", cpFail:"Trình duyệt không cho copy vào clipboard.",
+    retry:"Thử lại",
+    priceSecs:"({s} giây)", priceSlow:"({s} giây – kfzteile24 đang phản hồi chậm, vui lòng chờ hoặc dùng link bên dưới)",
+    priceTimeout:"kfzteile24 không phản hồi sau {s} giây. Bấm Thử lại, hoặc tìm trực tiếp trên kfzteile24.",
+    kfzView:"Xem trên kfzteile24 ↗",
+    brandTable:"Giá theo hãng ({n}) · từ rẻ đến đắt", thBrand:"Hãng", thProduct:"Sản phẩm",
+    thFrom:"Giá thấp nhất", thCount:"Số SP", thCheapestItem:"Mã rẻ nhất · giao hàng", thArticle:"Mã hàng", thPrice:"Giá", thDelivery:"Giao hàng",    dataAt:"Giá lúc {at}, gồm VAT 19% của Đức. Chỉ hiện sản phẩm tìm được qua mã OE.",
+    zoomHint:"Lăn chuột: phóng to/thu nhỏ · Kéo: di chuyển",
+    avail:[[/\s*weitere anzeigen\s*ausblenden\s*/gi," "],[/VERSAND HEUTE\s*/i,""],[/Sofort lieferbar/i,"Có sẵn – gửi ngay"],[/Lieferzeit:\s*/i,"Giao "],[/Werktage?/i,"ngày làm việc"],[/Wochen?/i,"tuần"],
+      [/Herstellereinschränkung:/gi,"Chỉ khi xe lắp hàng gốc của hãng:"],[/Einbauposition:/gi,"Vị trí lắp:"],[/Vorderachse/gi,"cầu trước"],[/Hinterachse/gi,"cầu sau"],
+      [/\bwahlweise:/gi,"tùy chọn:"],[/Fahrzeugausstattung:/gi,"Trang bị xe:"],[/Fahrwerk:/gi,"Hệ treo:"],[/für Fahrzeuge mit/gi,"cho xe có"],[/für Fahrzeuge ohne/gi,"cho xe không có"],
+      [/Standard Fahrwerk/gi,"hệ treo tiêu chuẩn"],[/Sportfahrwerk/gi,"hệ treo thể thao"],[/Komfortfahrwerk/gi,"hệ treo êm ái"],[/verstärkte[ms]? Fahrwerk/gi,"hệ treo gia cường"],
+      [/Schlechtwegeausführung/gi,"phiên bản đường xấu"],[/erhöhter? Bodenfreiheit/gi,"gầm nâng cao"],[/Niveauregulierung/gi,"tự cân bằng độ cao"],
+      [/elektr\. Dämpferregulierung/gi,"điều chỉnh giảm chấn điện tử"],[/OE-Nummer prüfen:/gi,"Kiểm tra mã OE:"],[/Technische Daten beachten:/gi,"Lưu ý thông số kỹ thuật:"],
+      [/Klimazonen:/gi,"Vùng khí hậu:"],[/für kalte Klimazonen/gi,"cho vùng khí hậu lạnh"],[/nicht für Länderausführung:/gi,"không dùng cho phiên bản quốc gia:"],
+      [/\bvorne\b/gi,"trước"],[/\bhinten\b/gi,"sau"],[/\blinks\b/gi,"trái"],[/\brechts\b/gi,"phải"],[/\bbeidseitig\b/gi,"hai bên"],[/\boben\b/gi,"trên"],[/\bunten\b/gi,"dưới"]],
+  },
+};
+let lang = I18N[store.get("lang", "vi")] ? store.get("lang", "vi") : "vi";
+/* t(key, params): chuỗi dịch; giá trị chèn vào HTML phải được esc() trước khi truyền */
+function t(k, p = {}){
+  const s = I18N[lang][k] ?? I18N.en[k] ?? k;
+  if (typeof s === "function") return s(p);
+  return typeof s !== "string" ? s : s.replace(/\{(\w+)\}/g, (m, x) => x in p ? p[x] : m);
+}
+/* tx(s): dịch nội dung catalog (tên nhóm, tên linh kiện, mô tả, ghi chú) */
+const tx = s => lang === "vi" ? (VI[s] ?? s) : s;
+
+/* ---------------- category mapping (Mercedes group codes) ---------------- */
+const CATS = [
+  {key:"cat0", codes:[1,3,5,7,9,13,14,15,18,20,21,22,24,47,49,50,58]},
+  {key:"cat1", codes:[25,26,27,28,29,30,31,32,33,35,40,41,42,43,46]},
+  {key:"cat2", codes:[52,60,61,62,63,64,65,67,68,69,72,73,74,75,77,78,79,84,86,88,91,92,98,99]},
+  {key:"cat3", codes:[54,82,83]},
+];
+function catOf(g){
+  const s = (g.title||"").toUpperCase();
+  if (/ENGINE/.test(s) && !g.code) return 0;
+  if (/TRANSMISSION/.test(s) && !g.code) return 1;
+  const n = parseInt(g.code, 10);
+  const i = CATS.findIndex(c => c.codes.includes(n));
+  if (i >= 0) return i;
+  if (isNaN(n) || n < 25) return 0;
+  if (n < 47) return 1;
+  return 2;
+}
+
+/* ---------------- model ---------------- */
+const nodes = {}, drawings = [];
+const PN = new Map();   // pn_norm -> {pn, x, locs:[{d,pos,x}], txt}
+let seq = 0;
+function mk(type, title, code, parent){
+  const n = {id:"n"+(seq++), type, title:fix(title), code:code||"", parent, kids:[], draws:[]};
+  nodes[n.id] = n; return n;
+}
+const roots = CATS.map(c => mk("cat", t(c.key), "", null));
+function build(src, parent, type){
+  const n = mk(type, src.title, src.code, parent);
+  parent.kids.push(n);
+  if (src.pages && src.pages.length){
+    n.type = "sub";
+    src.pages.forEach((p, i) => n.draws.push({sub:n, page:p, no:i+1, of:src.pages.length}));
+  }
+  (src.children||[]).forEach(c => build(c, n, "grp"));
+}
+function allDraws(n){ return n.draws.concat(...n.kids.map(allDraws)); }
+function pathOf(n){ const p=[]; while(n){p.unshift(n); n=n.parent} return p; }
+const imgSrc = p => p.image ? "data/"+p.image : p.image_url;
+function indexParts(){
+  drawings.forEach(d => d.page.parts.forEach(x => {
+    let e = PN.get(x.pn_norm);
+    if (!e) PN.set(x.pn_norm, e = {pn:x.pn_norm, x, locs:[], words:new Set()});
+    e.locs.push({d, pos:normPos(x.pos), x});
+    [x.name, VI[x.name], ...x.info, ...x.info.map(i => VI[i]), x.footnotes, d.sub.title, VI[d.sub.title]].forEach(s => s && e.words.add(s));
+  }));
+  PN.forEach(e => { e.txt = fold([...e.words].join(" | ")); delete e.words; });
+}
+
+/* ---------------- sidebar resize ---------------- */
+(function(){
+  const app = $("#app"), sp = $("#splitter");
+  const clamp = px => Math.max(220, Math.min(px, innerWidth * 0.6));
+  const saved = store.get("sidebar2", null);
+  if (saved) app.style.setProperty("--side", clamp(saved) + "px");
+  sp.addEventListener("pointerdown", e => {
+    sp.setPointerCapture(e.pointerId); document.body.classList.add("dragging", "col");
+    const move = ev => app.style.setProperty("--side", clamp(ev.clientX) + "px");
+    const upf = ev => {
+      sp.releasePointerCapture(e.pointerId); document.body.classList.remove("dragging", "col");
+      sp.removeEventListener("pointermove", move); sp.removeEventListener("pointerup", upf);
+      store.set("sidebar2", clamp(ev.clientX)); if (cur) applyZoom();
+    };
+    sp.addEventListener("pointermove", move); sp.addEventListener("pointerup", upf);
+  });
+  sp.addEventListener("dblclick", () => { app.style.removeProperty("--side"); store.set("sidebar2", null); if (cur) applyZoom(); });
+})();
+
+/* ---------------- tree ---------------- */
+const open = new Set();
+let selId = null;
+const CARET = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg>';
+function treeHTML(n){
+  const isLeafSub = n.type === "sub" && n.draws.length === 1 && !n.kids.length;
+  const hasKids = !isLeafSub && (n.kids.length || n.draws.length > 1);
+  const isOpen = open.has(n.id);
+  let h = `<div class="ti ${n.type}${selId===n.id?" sel":""}" data-id="${n.id}" ${isLeafSub?`data-draw="${n.draws[0].idx}"`:""}>
+    <button class="caret ${hasKids?(isOpen?"open":""):"none"}" data-caret="${n.id}" aria-label="${t("toggle")}">${CARET}</button>
+    ${n.code?`<span class="code">${esc(n.code)}</span>`:""}
+    <span class="lbl">${esc(tx(n.title))}</span>${!isLeafSub?`<span class="cnt">(${allDraws(n).length})</span>`:""}
+  </div>`;
+  if (hasKids && isOpen){
+    h += `<div class="kids">` + n.kids.map(treeHTML).join("");
+    if (n.type === "sub" && n.draws.length > 1)
+      h += n.draws.map(d => `<div class="ti drw${selId==="d"+d.idx?" sel":""}" data-draw="${d.idx}">
+        <span class="caret none"></span><span class="lbl">${t("drawingN",{n:d.no})}</span><span class="cnt">${t("partsN",{n:d.page.parts.length})}</span></div>`).join("");
+    h += `</div>`;
+  }
+  return h;
+}
+function renderTree(){
+  $("#tree").innerHTML = roots.filter(r => allDraws(r).length).map(treeHTML).join("");
+  const s = $("#tree .sel"); if (s) s.scrollIntoView({block:"nearest"});
+}
+$("#tree").addEventListener("click", e => {
+  const caret = e.target.closest("[data-caret]"), ti = e.target.closest(".ti");
+  if (!ti) return;
+  if (caret && !caret.classList.contains("none")){
+    const id = caret.dataset.caret; open.has(id) ? open.delete(id) : open.add(id); renderTree(); return;
+  }
+  if (ti.dataset.draw !== undefined){ go("d="+ti.dataset.draw); return; }
+  const id = ti.dataset.id;
+  if (selId === id && open.has(id)) open.delete(id); else open.add(id);
+  go("n="+id);
+});
+
+/* ---------------- views ---------------- */
+let cur = null, lastDrawIdx = -1;
+function crumbs(n){
+  return `<div class="crumbs">${pathOf(n).map((p,i)=>
+    `${i?"<span>›</span>":""}<a data-go="n=${p.id}">${esc((p.code?p.code+" ":"")+tx(p.title))}</a>`).join("")}</div>`;
+}
+function card(d, extra){
+  const s = d.sub;
+  return `<button class="card${d.idx===lastDrawIdx?" last":""}" data-go="d=${d.idx}">
+    <div class="th"><img loading="lazy" src="${esc(imgSrc(d.page))}" alt=""></div>
+    <div class="cap"><b>${esc(s.code)} ${esc(tx(s.title))}</b>
+      <span>${d.of>1?t("drawingNof",{n:d.no,of:d.of})+" · ":""}${t("partsN",{n:d.page.parts.length})}${extra&&extra.hits?` · <span class="badge2">${t("hits",{n:extra.hits})}</span>`:""}</span></div>
+  </button>`;
+}
+function showHome(){
+  cur = null; selId = null;
+  const nParts = n => allDraws(n).reduce((a, d) => a + d.page.parts.length, 0);
+  $("#view").innerHTML = `<h2>${t("home")}</h2><p class="lead">${t("homeLead")}</p><div class="cats">` +
+    roots.filter(r => allDraws(r).length).map(r => `<div class="cat-tile">
+      <h4><a data-go="n=${r.id}">${esc(r.title)}</a></h4><div class="st">${t("catStat",{d:allDraws(r).length, p:nParts(r)})}</div>
+      <div class="gl">${r.kids.filter(g => allDraws(g).length).map(g => `<a data-go="n=${g.id}"><i>${esc(g.code)}</i>${esc(tx(g.title))}</a>`).join("")}</div>
+    </div>`).join("") + `</div>`;
+  renderTree();
+}
+function showPending(){ cur = null; $("#view").innerHTML = pendingHTML(); }
+function pendingHTML(){
+  return `<div class="pending"><span class="badge">${t("vPending")}</span>
+    <h2>${t("pendingTitle",{name:esc(VEH.name)})}</h2><p>${t("pendingBody")}</p>
+    <h3>${t("pendingHow")}</h3><p>${t("pendingStep1")}</p>
+    <pre>python scraper.py "&lt;URL&gt;" --vehicle ${esc(VEH.id)}</pre><p>${t("pendingStep2")}</p>
+    ${READY?`<p><a class="btn on" href="?v=${esc(READY.id)}">${t("goReady",{name:esc(READY.name)})}</a></p>`:""}</div>`;
+}
+function showNode(n){
+  cur = null;
+  selId = n.id;
+  pathOf(n).forEach(p => p !== n && open.add(p.id));
+  let h = (n.parent ? crumbs(n.parent) : "") + `<h2>${n.code?esc(n.code)+" ":""}${esc(tx(n.title))}</h2>`;
+  if (n.type === "cat"){
+    n.kids.forEach(g => {
+      const ds = allDraws(g); if (!ds.length) return;
+      h += `<h3><span class="code">${esc(g.code)}</span><a class="lk" data-go="n=${g.id}" style="color:inherit">${esc(tx(g.title))}</a></h3><div class="grid">${ds.map(d=>card(d)).join("")}</div>`;
+    });
+  } else {
+    const ds = allDraws(n);
+    h += ds.length ? `<div class="grid">${ds.map(d=>card(d)).join("")}</div>` : `<div class="empty">${t("noDrawings")}</div>`;
+  }
+  $("#view").innerHTML = h;
+  renderTree();
+}
+
+/* ---------------- search ---------------- */
+const PAGE = 120;
+let searchLimit = PAGE;
+const pnLike = s => /^[A-Z]?\d{9,14}$/.test(nosp(s)) ? nosp(s) : null;
+function search(q){
+  const f = fold(q).trim(), qn = nosp(q), toks = f.split(/\s+/).filter(Boolean);
+  const res = [];
+  PN.forEach(e => {
+    let s = -1;
+    if (qn.length >= 3 && e.pn.includes(qn)) s = e.pn === qn ? 0 : e.pn.startsWith(qn) || e.pn.slice(1).startsWith(qn) ? 1 : 2;
+    else if (toks.length && toks.every(w => e.txt.includes(w))) s = fold(tx(e.x.name)).startsWith(f) ? 3 : 4;
+    if (s >= 0) res.push({e, s});
+  });
+  res.sort((a, b) => a.s - b.s || fold(tx(a.e.x.name)).localeCompare(fold(tx(b.e.x.name))) || a.e.pn.localeCompare(b.e.pn));
+  return res;
+}
+function showSearch(q, keepLimit){
+  cur = null; selId = null;
+  if (!keepLimit) searchLimit = PAGE;
+  const res = C ? search(q) : [], direct = pnLike(q);
+  const showDirect = direct && !PN.has(direct);
+  const groupOf = d => pathOf(d.sub).filter(n => n.type !== "cat").map(n => `${n.code ? n.code + " " : ""}${tx(n.title)}`).join(" › ");
+  const rows = res.slice(0, searchLimit).map(({e, s}) => {
+    const l = e.locs[0], x = e.x;
+    return `<tr class="${s === 0 ? "exact" : ""}" data-open="${l.d.idx}/${esc(l.pos)}">
+      <td class="pnc">${esc(x.part_number)}</td>
+      <td><b>${esc(tx(x.name))}</b>${x.info.length?`<div class="sm">${x.info.map(i=>esc(tx(i))).join(" · ")}</div>`:""}</td>
+      <td class="hide-m sm">${esc(groupOf(l.d))}</td>
+      <td class="sm" style="white-space:nowrap">${l.d.of>1?t("drawingN",{n:l.d.no})+" · ":""}${t("posN",{n:esc(l.pos)})}${e.locs.length>1?`<br>${t("moreLocs",{n:e.locs.length-1})}`:""}</td></tr>`;
+  }).join("");
+  // bản vẽ liên quan (tên nhóm khớp hoặc có linh kiện khớp)
+  const f = fold(q).trim(), toks = f.split(/\s+/).filter(Boolean), hitPN = new Set(res.map(r => r.e.pn));
+  const dres = [];
+  if (C) drawings.forEach(d => {
+    const path = fold(pathOf(d.sub).map(n => n.code + " " + n.title + " " + (VI[n.title] || "")).join(" "));
+    const hits = d.page.parts.filter(x => hitPN.has(x.pn_norm)).length;
+    if ((toks.length && toks.every(w => path.includes(w))) || hits) dres.push({d, hits});
+  });
+  dres.sort((a, b) => b.hits - a.hits);
+  $("#view").innerHTML = `<h2>${t("resTitle",{q:esc(q)})} <small>· ${t("resParts",{n:res.length})}</small></h2>
+    ${res.length || showDirect ? `<table class="rtable"><thead><tr><th>${t("thPn")}</th><th>${t("thDesc")}</th><th class="hide-m">${t("thGroup")}</th><th>${t("thWhere")}</th></tr></thead><tbody>
+      ${showDirect ? `<tr class="direct" data-open="pn:${esc(direct)}"><td class="pnc">${esc(direct)}</td><td colspan="3"><b>${t("directPn",{pn:esc(direct)})}</b><div class="sm">${t("directSub")}</div></td></tr>` : ""}
+      ${rows}</tbody></table>
+      ${res.length > searchLimit ? `<div class="more"><button class="btn" id="more">${t("more",{n:Math.min(PAGE, res.length - searchLimit)})}</button></div>` : ""}`
+    : C ? `<div class="empty">${t("noResults")}</div>` : ""}
+    ${!C ? `<div style="margin-top:22px">${pendingHTML()}</div>` : ""}
+    ${dres.length ? `<h3>${t("resDrawings",{n:dres.length})}</h3><div class="grid">${dres.slice(0, 48).map(r => card(r.d, r)).join("")}</div>` : ""}`;
+  const m = $("#more"); if (m) m.onclick = () => { const top = $("#main").scrollTop; searchLimit += PAGE; showSearch(q, true); $("#main").scrollTop = top; };
+  if (C) renderTree();
+}
+let qt;
+$("#q").addEventListener("input", e => {
+  $("#qclr").hidden = !e.target.value;
+  clearTimeout(qt); qt = setTimeout(() => {
+    const v = e.target.value.trim();
+    if (!v) { go(""); return; }
+    const h = "q=" + encodeURIComponent(v);
+    // gõ tiếp trong ô tìm thì thay mục lịch sử hiện tại, không tạo mục mới cho mỗi ký tự
+    if (base && base.startsWith("q=")) { history.replaceState(null, "", "#" + h); route(); } else go(h);
+  }, 220);
+});
+$("#q").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const r = document.querySelector(".rtable tbody tr[data-open]");
+  if (r && (r.classList.contains("exact") || r.classList.contains("direct") || document.querySelectorAll(".rtable tbody tr[data-open]").length === 1)) openPart(r.dataset.open);
+});
+$("#qclr").onclick = () => { $("#q").value = ""; $("#qclr").hidden = true; go(""); $("#q").focus(); };
+$("#chips").addEventListener("click", e => { const b = e.target.closest("[data-q]"); if (b) { $("#q").value = b.dataset.q; $("#qclr").hidden = false; go("q=" + encodeURIComponent(b.dataset.q)); } });
+
+/* ---------------- drawing view ---------------- */
+let zoom = 1, numScale = store.get("numscale", 2), plistOpen = false, pendingStage = null;
+function positions(d){
+  const s = new Set(d.page.hotspots.map(h => normPos(h.num)));
+  d.page.parts.forEach(x => s.add(normPos(x.pos)));
+  return [...s].sort((a,b) => (parseFloat(a)||0) - (parseFloat(b)||0) || a.localeCompare(b));
+}
+function showDrawing(d){
+  cur = d; selId = d.of > 1 ? "d"+d.idx : d.sub.id;
+  pathOf(d.sub).forEach(p => open.add(p.id));
+  const p = d.page, s = d.sub;
+  const prev = drawings[d.idx-1], next = drawings[d.idx+1];
+  $("#view").innerHTML = `
+    ${crumbs(s.parent)}
+    <div class="dhead">
+      <h2>${esc(s.code)} ${esc(tx(s.title))}${d.of>1?` <small>· ${t("drawingNof",{n:d.no,of:d.of})}</small>`:""}</h2>
+      <div class="tools">
+        ${d.of>1?s.draws.map(x=>`<button class="btn ${x===d?"on":""}" data-go="d=${x.idx}">${x.no}</button>`).join("")+'<span class="sep"></span>':""}
+        <label for="ns">${t("numSize")}</label>
+        <select class="btn" id="ns">${[1,1.5,2,2.5,3].map(v=>`<option value="${v}" ${v==numScale?"selected":""}>×${v}</option>`).join("")}</select>
+        <span class="sep"></span>
+        <button class="btn" id="zo" title="${t("zoomOut")}">−</button><button class="btn" id="zf" title="${t("fitTitle")}">${t("fit")}</button><button class="btn" id="zi" title="${t("zoomIn")}">+</button>
+        <span class="sep"></span>
+        <button class="btn" ${prev?`data-go="d=${prev.idx}"`:"disabled"} title="${t("prevDrawing")}">‹</button><button class="btn" ${next?`data-go="d=${next.idx}"`:"disabled"} title="${t("nextDrawing")}">›</button>
+      </div>
+    </div>
+    <div class="stage" id="stage"><div class="canvas" id="canvas"><img id="img" src="${esc(imgSrc(p))}" alt="${t("drawingAlt")}"></div></div>
+    <div class="hint">${t("hint")}</div>
+    ${p.parts.length?`<details class="plist"${plistOpen?" open":""}><summary>${t("partsList",{n:p.parts.length})}</summary>
+      <table class="ptable"><thead><tr><th>${t("thPos")}</th><th>${t("thPn")}</th><th>${t("thDesc")}</th><th>${t("thQty")}</th></tr></thead><tbody>
+      ${p.parts.map(x=>`<tr data-pos="${esc(normPos(x.pos))}"><td class="mono">${esc(x.pos)}</td><td class="mono">${esc(x.part_number)}</td>
+        <td>${esc(tx(x.name))}${x.info.length?`<div class="sm">${x.info.map(i=>esc(tx(i))).join(" · ")}</div>`:""}</td><td class="mono">${esc(+x.qty||x.qty)}</td></tr>`).join("")}
+      </tbody></table></details>`:`<div class="empty">${t("noPartsVin")}</div>`}`;
+  plistOpen = false;
+  const img = $("#img"), cv = $("#canvas");
+  img.onerror = () => { if (p.image && !img.src.includes(p.image_url)) img.src = p.image_url; };
+  const place = () => {
+    const W = img.naturalWidth, H = img.naturalHeight; if (!W) return;
+    cv.querySelectorAll(".num").forEach(e => e.remove());
+    const have = new Set(p.parts.map(x => normPos(x.pos)));
+    p.hotspots.forEach(hs => {
+      const b = document.createElement("button");
+      const pos = normPos(hs.num);
+      b.className = "num" + (have.has(pos) ? "" : " none") + (wd === d && wpos === pos ? " on" : "");
+      b.dataset.pos = pos; b.textContent = hs.num; b.title = t("posN",{n:hs.num});
+      b.dataset.h = hs.h;
+      b.style.left = (hs.x + hs.w/2) / W * 100 + "%";
+      b.style.top  = (hs.y + hs.h/2) / H * 100 + "%";
+      cv.appendChild(b);
+    });
+    sizeNums();
+  };
+  img.complete && img.naturalWidth ? place() : img.addEventListener("load", place);
+  applyZoom();
+  $("#ns").onchange = e => { numScale = +e.target.value; store.set("numscale", numScale); sizeNums(); };
+  $("#zi").onclick = () => { zoom = Math.min(4, zoom*1.25); applyZoom(); };
+  $("#zo").onclick = () => { zoom = Math.max(.5, zoom/1.25); applyZoom(); };
+  $("#zf").onclick = () => { zoom = 1; applyZoom(); };
+  cv.addEventListener("click", e => { const b = e.target.closest(".num"); if (b) openPart(d.idx + "/" + b.dataset.pos); });
+  document.querySelectorAll(".ptable tbody tr[data-pos]").forEach(tr => tr.onclick = () => openPart(d.idx + "/" + tr.dataset.pos));
+  renderTree();
+}
+function sizeNums(){
+  const img = $("#img"); if (!img || !img.naturalWidth) return;
+  const k = img.clientWidth / img.naturalWidth;
+  document.querySelectorAll(".canvas .num").forEach(b => {
+    b.style.fontSize = Math.max(9, (+b.dataset.h || 20) * 0.62 * k * numScale) + "px";
+  });
+}
+function applyZoom(){
+  const cv = $("#canvas"), stage = $("#stage"), img = $("#img"); if (!cv) return;
+  const set = () => {
+    // vừa theo chiều cao TỐI ĐA của khung (thu gọn vùng trên -> bản vẽ to ra)
+    const avail = parseFloat(getComputedStyle(stage).maxHeight) || stage.clientHeight || 600;
+    const byH = (avail - 2) * img.naturalWidth / img.naturalHeight;
+    cv.style.width = Math.round(Math.min(stage.clientWidth, Math.max(byH, 320)) * zoom) + "px";
+    sizeNums();
+    if (pendingStage) { stage.scrollLeft = pendingStage.sx; stage.scrollTop = pendingStage.sy; pendingStage = null; }
+  };
+  img.naturalWidth ? set() : img.addEventListener("load", set, {once:true});
+}
+window.addEventListener("resize", () => { if (cur && $("#canvas")) applyZoom(); });
+
+/* ---------------- cửa sổ linh kiện: 80% màn hình, kéo để di chuyển, kéo cạnh/góc để đổi kích thước ---------------- */
+const win = $("#win"), scrim = $("#scrim");
+let wd = null, wpos = null, wp = null, winToken = null, winParts = [];
+let zvMag = store.get("zvmag", 1.6), zvPan = {x:0, y:0};
+const MINW = 360, MINH = 280;
+function resetWin(){ Object.assign(win.style, {left:"10vw", top:"10vh", width:"80vw", height:"80vh"}); }
+function showSize(){
+  const r = win.getBoundingClientRect();
+  $("#wsize").textContent = win.hidden ? "" : `${Math.round(r.width / innerWidth * 100)}% × ${Math.round(r.height / innerHeight * 100)}%`;
+}
+new ResizeObserver(() => { if (!win.hidden) { drawZoom(); showSize(); } }).observe(win);
+if (store.get("winmax", false)) win.classList.add("max");
+
+function parseTarget(p){
+  if (p.startsWith("pn:")) return {pn:nosp(p.slice(3))};
+  const i = p.indexOf("/");
+  return {idx:+p.slice(0, i), pos:normPos(p.slice(i + 1))};
+}
+function openWin(p){
+  if (p === wp && !win.hidden) return;
+  const tg = parseTarget(p);
+  let d = null, pos = null, parts;
+  if (tg.pn){
+    const e = PN.get(tg.pn);
+    if (e) { d = e.locs[0].d; pos = e.locs[0].pos; parts = [e.x]; }
+    else parts = [{part_number:tg.pn, pn_norm:tg.pn, name:"", info:[], footnotes:"", qty:"", version:"", pos:""}];
+  } else {
+    d = drawings[tg.idx]; if (!d) { closeWin(); return; }
+    pos = tg.pos; parts = d.page.parts.filter(x => normPos(x.pos) === pos);
+  }
+  const fresh = win.hidden;
+  if (fresh && !win.classList.contains("max")) resetWin();
+  if (fresh || d !== wd || pos !== wpos) zvPan = {x:0, y:0};
+  wd = d; wpos = pos; wp = p;
+  document.querySelectorAll(".num, .ptable tbody tr").forEach(e => e.classList.toggle("on", cur === d && e.dataset.pos === pos));
+  $("#wpos").textContent = pos ?? "OE";
+  $("#wt").innerHTML = d ? `<b>${parts.length ? esc(tx(parts[0].name)) : t("posN",{n:esc(pos)})}</b> · ${esc(d.sub.code)} ${esc(tx(d.sub.title))}${d.of>1?` · ${t("drawingNof",{n:d.no,of:d.of})}`:""}`
+                         : `<b>${esc(parts[0].part_number)}</b> · ${esc(VEH.name)}`;
+  const groupOf = dd => pathOf(dd.sub).filter(n => n.type !== "cat").map(n => `${n.code ? n.code + " " : ""}${tx(n.title)}`).join(" › ");
+  $("#det").innerHTML = parts.length ? parts.map((x, i) => {
+    const e = PN.get(x.pn_norm), others = e ? e.locs.filter(l => !(l.d === d && l.pos === pos)) : [];
+    return `<section class="pi">
+      <div class="pn">${esc(x.part_number)}<button data-copy="${esc(x.pn_norm)}">${t("copy")}</button></div>
+      ${x.name?`<div class="nm">${esc(tx(x.name))}</div>`:""}
+      ${x.info.length?`<div class="inf">${x.info.map(s=>esc(tx(s))).join(" · ")}</div>`:""}
+      <dl>
+        <dt>${t("dtVehicle")}</dt><dd>${esc(VEH.name)}</dd>
+        ${d?`<dt>${t("dtGroup")}</dt><dd>${esc(groupOf(d))}</dd><dt>${t("dtPos")}</dt><dd class="mono">${esc(x.pos)}</dd>`:""}
+        ${x.qty?`<dt>${t("dtQty")}</dt><dd class="mono">${esc(+x.qty||x.qty)}</dd>`:""}
+        ${x.footnotes?`<dt>${t("dtNote")}</dt><dd class="fn">${esc(tx(x.footnotes))}</dd>`:""}
+        ${x.version&&x.version!=="----"?`<dt>${t("dtVersion")}</dt><dd class="mono">${esc(x.version)}</dd>`:""}
+      </dl>
+      ${others.length?`<details class="used"><summary>${t("usedIn",{n:others.length})}</summary><ul>${others.map(l =>
+        `<li><a class="lk" data-p="${l.d.idx}/${esc(l.pos)}">${esc(l.d.sub.code)} ${esc(tx(l.d.sub.title))}${l.d.of>1?" · "+t("drawingN",{n:l.d.no}):""} · ${t("posN",{n:esc(l.pos)})}</a></li>`).join("")}</ul></details>`:""}
+      <div class="an" id="an-${i}"></div>
+    </section>`;
+  }).join("") : `<div class="pi"><div class="inf">${t("noPartPos")}</div></div>`;
+  $("#det").scrollTop = 0;
+  winToken = {}; winParts = parts.map(x => ({x, price:null}));
+  winParts.forEach((_, i) => { drawAn(i); startPart(i); });
+  const ps = d && wp.indexOf("pn:") !== 0 ? positions(d) : [], k = ps.indexOf(pos);
+  $("#wprev").disabled = k <= 0; $("#wnext").disabled = k < 0 || k >= ps.length - 1;
+  win.hidden = false; scrim.hidden = false;
+  // chuyển focus vào cửa sổ (Esc trong ô tìm kiếm sẽ xoá chữ tìm thay vì đóng cửa sổ)
+  if (fresh || !win.contains(document.activeElement)) win.focus({preventScroll:true});
+  drawZoom(); showSize();
+}
+function closeWin(){
+  win.hidden = true; scrim.hidden = true; winToken = null; wp = null; wd = null; wpos = null; winParts = [];
+  document.querySelectorAll(".num.on, .ptable tr.on").forEach(e => e.classList.remove("on"));
+}
+
+/* ---------------- giá tham chiếu (qua server.py) ---------------- */
+const API = location.protocol.startsWith("http") ? "" : "http://127.0.0.1:8000";
+const priceCache = new Map();
+const PRICE_TIMEOUT = window.GLK_PRICE_TIMEOUT || 75;   // giây (kiểm thử có thể đặt ngắn hơn)
+function apiGet(path, params){
+  const q = new URLSearchParams(Object.assign({vehicle:VEH.id}, params));
+  const ac = new AbortController(), tm = setTimeout(() => ac.abort(), PRICE_TIMEOUT * 1000);
+  return fetch(API + path + "?" + q, {signal:ac.signal}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(e => ({offline:true, timeout:e.name === "AbortError", error:String(e)}))
+    .finally(() => clearTimeout(tm));
+}
+const k24url = pn => `https://www.kfzteile24.de/artikelsuche?${VEH.ktypnr ? "ktypnr=" + VEH.ktypnr + "&" : ""}search=${encodeURIComponent(pn)}`;
+/* đồng hồ "đang tra giá… (12 giây)" */
+setInterval(() => document.querySelectorAll("#det [data-since]").forEach(el => {
+  const s = Math.round((Date.now() - +el.dataset.since) / 1000);
+  if (s >= 3) el.textContent = t(s >= 15 ? "priceSlow" : "priceSecs", {s});
+}), 1000);
+function replacementOf(x){
+  const m = x.info.join(" ").match(/Replaced by\s+([A-Z]\s*\d[\d\s]{6,}\d)/i);
+  return m ? m[1].replace(/\s+/g, "") : "";
+}
+function cached(map, key, refresh, mkp){
+  if (!refresh && map.has(key)) return map.get(key);
+  const p = mkp(); map.set(key, p);
+  p.then(r => { if (r.offline) map.delete(key); });
+  return p;
+}
+const loadPrice = (x, refresh) => cached(priceCache, x.pn_norm, refresh, () => {
+  const q = {pn:x.pn_norm}, alt = replacementOf(x);
+  if (alt) q.alt = alt; if (refresh) q.refresh = "1";
+  return apiGet("/api/price", q);
+});
+function startPart(i){
+  const P = winParts[i], token = winToken;
+  P.t0 = Date.now();
+  loadPrice(P.x).then(r => { if (winToken === token) { P.price = r; drawAn(i); } });
+}
+function drawAn(i){ const el = $("#an-" + i); if (el) el.innerHTML = renderAn(winParts[i], i); }
+
+/* ---------------- câu hỏi để dán sang AI khác (ChatGPT, Gemini, Copilot…) ----------------
+   Chương trình không gọi AI nào: chỉ soạn câu hỏi (linh kiện + giá các hãng) và copy vào clipboard. */
+function aiPrompt(P){
+  const x = P.x, r = P.price, vi = lang === "vi";
+  const k = r && !r.offline && r.sources && r.sources.kfzteile24 || {};
+  const offers = [...(k.offers || [])].sort((a, b) => a.price_eur - b.price_eur);
+  const e = PN.get(x.pn_norm), l = e && e.locs[0];
+  const group = l ? pathOf(l.d.sub).filter(n => n.type !== "cat").map(n => `${n.code} ${tx(n.title)}`).join(" › ") : "";
+  const name = x.name ? (vi && tx(x.name) !== x.name ? `${tx(x.name)} (${x.name})` : x.name) : "";
+  const info = [...x.info.map(tx), x.footnotes].filter(Boolean).join("; ");
+  const alt = replacementOf(x);
+  const veh = `Mercedes-Benz ${VEH.name} (X204${engineOf(VEH) ? ", " + engineOf(VEH) : ""})`;
+  const L = vi ? {
+    intro:`Bạn là chuyên gia phụ tùng Mercedes-Benz. Tôi cần thay linh kiện cho xe ${veh} và muốn chất lượng tương đương hàng chính hãng Mercedes-Benz với giá hợp lý.`,
+    part:"Linh kiện", oe:"Mã phụ tùng Mercedes (OE)", repl:"được thay thế bằng", desc:"Mô tả trong catalog", grp:"Nhóm",
+    list:`Các sản phẩm thay thế đang bán trên kfzteile24.de cho mã OE này${r && r.ktypnr ? " và đúng xe này" : ""} (giá gồm VAT 19% của Đức, ${r && r.fetched_at ? "lấy lúc " + r.fetched_at : ""}):`,
+    restr:"Hạn chế", none:"Tôi chưa có danh sách giá. Hãy tự liệt kê các hãng aftermarket uy tín có sản phẩm tương đương mã OE này.",
+    ask:["Đánh giá từng hãng cho CHÍNH loại linh kiện này: có phải nhà cung cấp hàng gốc (OE) cho Mercedes-Benz không, chất lượng ước tính (% so với hàng chính hãng = 100%), điểm mạnh/yếu. Trình bày dạng bảng.",
+         "Đề xuất 1 sản phẩm (hãng + mã hàng trong danh sách) đạt chất lượng tương đương hàng gốc với giá hợp lý nhất, giải thích vì sao.",
+         "Gợi ý 1 phương án tiết kiệm vẫn chấp nhận được (nếu có).",
+         "Lưu ý khi mua: biến thể lắp đặt, hạn chế theo nhà sản xuất gốc (\"Herstellereinschränkung\"), bán bộ hay lẻ, những chi tiết nên thay cùng."],
+    end:"Chỉ dùng các hãng và mã hàng có trong danh sách; chỗ nào không chắc chắn thì nói rõ. Trả lời bằng tiếng Việt.",
+    hdr:"Hãy:",
+  } : {
+    intro:`You are a Mercedes-Benz parts expert. I need to replace a part on a ${veh} and want quality equivalent to genuine Mercedes-Benz parts at a sensible price.`,
+    part:"Part", oe:"Mercedes part number (OE)", repl:"replaced by", desc:"Catalog description", grp:"Group",
+    list:`Replacement products sold on kfzteile24.de for this OE number${r && r.ktypnr ? " on this exact vehicle" : ""} (prices incl. 19% German VAT${r && r.fetched_at ? ", as of " + r.fetched_at : ""}):`,
+    restr:"Restriction", none:"I do not have a price list yet. Please list reputable aftermarket brands that make an equivalent of this OE number.",
+    ask:["Assess each brand for THIS specific part type: is it the OE supplier to Mercedes-Benz, estimated quality (% of genuine = 100%), strengths/weaknesses. Use a table.",
+         "Recommend one product (brand + article number from the list) that matches genuine quality at the best value, and explain why.",
+         "Suggest one acceptable budget option (if any).",
+         "Buying notes: fitment variants, original-manufacturer restrictions (\"Herstellereinschränkung\"), set vs single item, parts commonly replaced together."],
+    end:"Only use brands and article numbers from the list; say clearly where you are unsure. Answer in English.",
+    hdr:"Please:",
+  };
+  const lines = [L.intro, "",
+    name && `${L.part}: ${name}`,
+    `${L.oe}: ${x.part_number}${alt ? ` (${L.repl} ${alt})` : ""}`,
+    info && `${L.desc}: ${info}`,
+    group && `${L.grp}: ${group}`, ""];
+  if (offers.length){
+    lines.push(L.list);
+    offers.forEach((o, i) => lines.push(`${i + 1}. ${o.brand} ${o.article_no} – ${o.name || o.category || ""} – ${eur(o.price_eur)}${o.price_usd != null ? ` (${usd(o.price_usd)})` : ""} – ${avail(o.availability)}${o.restrictions ? ` – ${L.restr}: ${avail(o.restrictions)}` : ""}`));
+  } else lines.push(L.none);
+  lines.push("", L.hdr, ...L.ask.map((s, i) => `${i + 1}. ${s}`), L.end);
+  return lines.filter(s => typeof s === "string").join("\n").replace(/\n{3,}/g, "\n\n");
+}
+/* copy: Clipboard API (http://127.0.0.1) -> dự phòng execCommand (mở file trực tiếp / trình duyệt cũ) */
+function copyText(s){
+  const legacy = () => {
+    let ok = false;
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = s; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      win.appendChild(ta); ta.select(); ok = document.execCommand("copy"); ta.remove();
+    } catch {}
+    win.focus({preventScroll:true});
+    return ok;
+  };
+  return navigator.clipboard && window.isSecureContext
+    ? navigator.clipboard.writeText(s).then(() => true, legacy) : Promise.resolve(legacy());
+}
+function copyQuestion(i, btn){
+  copyText(aiPrompt(winParts[i])).then(ok => {
+    toast(t(ok ? "cpDone" : "cpFail"), ok ? 3500 : 5000);
+    if (!ok || !btn.isConnected) return;
+    btn.textContent = "✓ " + t("cpCopied"); btn.disabled = true;
+    setTimeout(() => { if (btn.isConnected) { btn.textContent = "⧉ " + t("cpBtn"); btn.disabled = false; } }, 2000);
+  });
+}
+
+const TIER = n => `<span class="tag t${n}">${t("tier" + n)}</span>`;
+const usd = v => v == null ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
+const eur = v => v == null ? "" : "€" + Number(v).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
+const avail = s => t("avail").reduce((a, [re, to]) => a.replace(re, to), String(s || ""));
+const ext = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : "";
+function renderAn(P, i){
+  const r = P.price;
+  if (!r) return `<div class="blk"><div class="loading">${t("priceLoading")}&nbsp;<span data-since="${P.t0 || Date.now()}"></span></div>
+    <div class="src">${ext(k24url(P.x.pn_norm), t("kfzSearch"))}</div></div>`;
+  const k = (!r.offline && r.sources.kfzteile24) || {}, ad = (!r.offline && r.sources.autodoc) || {};
+  const offers = k.offers || [], brands = [...(k.brands || [])].sort((a, b) => a.min_price_eur - b.min_price_eur);
+  /* ---- nút copy câu hỏi để dán sang AI khác (luôn có; chưa có giá thì nhờ AI tự tìm hãng) */
+  const gem = `<div class="blk gem"><div class="gem-row">
+      <button class="btn on" data-copy-q="${i}">⧉ ${t("cpBtn")}</button>
+      <div class="sm">${offers.length ? t("cpLead",{b:brands.length}) : t("cpLeadNone")}</div>
+    </div></div>`;
+  if (r.offline) return `<div class="blk"><h4>${t("secPrice")}</h4><div class="sm">${r.timeout ? t("priceTimeout",{s:PRICE_TIMEOUT}) : t("offline")}</div>
+    <div class="foot"><button class="btn sm" data-price-retry="${i}">${t("retry")}</button>${ext(k24url(P.x.pn_norm), t("kfzSearch"))}</div></div>` + gem;
+  const links = `<div class="src">${ext(k.url, t("kfzSearch"))}${ad.url?`${ext(ad.url, t("adSearch"))}<span class="sm">${t("adNote")}</span>`:""}</div>`;
+  if (k.status !== "ok" || !offers.length)
+    return gem + `<div class="blk"><h4>${t("secPrice")}</h4><div class="sm">${k.status==="error"?t("kfzError",{e:esc(k.error)}):t("kfzNone")}</div>${links}</div>`;
+
+  /* ---- khối giá: mỗi hãng 1 dòng, rẻ -> đắt */
+  const ps = offers.map(o => o.price_usd).filter(v => v != null);
+  const cheapest = brands[0] ? up(brands[0].brand) : "";
+  const rows = brands.map(b => `<tr class="${up(b.brand) === cheapest ? "best" : ""}">
+      <td><b>${esc(b.brand)}</b><div>${TIER(b.tier)}</div></td>
+      <td class="r mono">${usd(b.min_price_usd)}<div class="sm">${eur(b.min_price_eur)}</div></td>
+      <td class="c mono">${b.count}</td>
+      <td class="sm">${ext(b.url, esc(b.article_no))}<br>${esc(avail(b.availability))}</td></tr>`).join("");
+  const priceBlk = `<div class="blk"><h4>${t("secPrice")}</h4>
+    <div class="sm">${t(r.ktypnr === "" ? "priceSumAll" : "priceSum",{n:offers.length, b:brands.length, lo:usd(Math.min(...ps)), hi:usd(Math.max(...ps))})} · ${t("vat")} · ${t("fx",{r:r.fx.eur_usd, d:r.fx.date?" ("+esc(r.fx.date)+")":""})}</div>
+    <div style="margin-top:10px;font-weight:650;font-size:13.5px">${t("brandTable",{n:brands.length})}</div>
+    <div style="overflow-x:auto"><table class="btable bsum"><thead><tr><th>${t("thBrand")}</th><th class="r">${t("thFrom")}</th><th class="c">${t("thCount")}</th><th>${t("thCheapestItem")}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div></div>${gem}`;
+  return priceBlk;
+}
+
+/* ---------------- ảnh phóng lớn quanh vị trí (lăn chuột: đổi mức phóng, kéo: di chuyển) ---------------- */
+function drawZoom(){
+  const zv = $("#zv");
+  if (!wd) { zv.innerHTML = `<div class="nodraw">${t("noDrawingPn")}</div>`; return; }
+  const d = wd, hs = d.page.hotspots.find(h => normPos(h.num) === wpos);
+  const src = imgSrc(d.page);
+  let img = zv.querySelector("img");
+  if (!img || img.dataset.src !== src){
+    zv.innerHTML = `<img alt=""><div class="ring" hidden></div><div class="zh"></div>`;
+    img = zv.querySelector("img"); img.dataset.src = src; img.src = src;
+    img.onload = drawZoom;
+  }
+  zv.querySelector(".zh").textContent = t("zoomHint");
+  if (!img.naturalWidth) return;
+  const W = img.naturalWidth, H = img.naturalHeight, bw = zv.clientWidth, bh = zv.clientHeight;
+  const fit = Math.min(bw / W, bh / H);
+  const m = hs ? Math.max(fit, zvMag) : fit;
+  const cx = hs ? hs.x + hs.w/2 : W/2, cy = hs ? hs.y + hs.h/2 : H/2;
+  Object.assign(img.style, {width:W*m+"px", height:H*m+"px", left:(bw/2 - cx*m + zvPan.x)+"px", top:(bh/2 - cy*m + zvPan.y)+"px"});
+  const ring = zv.querySelector(".ring");
+  ring.hidden = !hs;
+  if (hs){
+    const pad = 6;
+    Object.assign(ring.style, {left:(bw/2 - hs.w*m/2 - pad + zvPan.x)+"px", top:(bh/2 - hs.h*m/2 - pad + zvPan.y)+"px", width:(hs.w*m + pad*2)+"px", height:(hs.h*m + pad*2)+"px"});
+  }
+}
+$("#zv").addEventListener("wheel", e => { if (!wd) return; e.preventDefault(); zvMag = Math.max(.3, Math.min(6, zvMag * (e.deltaY < 0 ? 1.15 : 1/1.15))); store.set("zvmag", zvMag); drawZoom(); }, {passive:false});
+$("#zv").addEventListener("pointerdown", e => {
+  if (!wd) return;
+  const zv = e.currentTarget, sx = e.clientX - zvPan.x, sy = e.clientY - zvPan.y;
+  zv.setPointerCapture(e.pointerId); zv.style.cursor = "grabbing";
+  const mv = ev => { zvPan = {x:ev.clientX - sx, y:ev.clientY - sy}; drawZoom(); };
+  const upf = () => { zv.removeEventListener("pointermove", mv); zv.removeEventListener("pointerup", upf); zv.style.cursor = ""; };
+  zv.addEventListener("pointermove", mv); zv.addEventListener("pointerup", upf);
+});
+
+/* kéo thanh tiêu đề: di chuyển · kéo cạnh/góc: đổi kích thước */
+$("#winh").addEventListener("pointerdown", e => {
+  if (e.target.closest("button") || win.classList.contains("max")) return;
+  const r = win.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top, h = e.currentTarget;
+  h.setPointerCapture(e.pointerId); document.body.classList.add("dragging");
+  const mv = ev => {
+    win.style.left = Math.max(-r.width + 120, Math.min(innerWidth - 120, ev.clientX - dx)) + "px";
+    win.style.top  = Math.max(0, Math.min(innerHeight - 50, ev.clientY - dy)) + "px";
+  };
+  const upf = () => { h.removeEventListener("pointermove", mv); h.removeEventListener("pointerup", upf); document.body.classList.remove("dragging"); };
+  h.addEventListener("pointermove", mv); h.addEventListener("pointerup", upf);
+});
+win.querySelectorAll("[data-rh]").forEach(hd => hd.addEventListener("pointerdown", e => {
+  if (win.classList.contains("max")) return;
+  e.preventDefault();
+  const dir = hd.dataset.rh, r = win.getBoundingClientRect(), sx = e.clientX, sy = e.clientY;
+  hd.setPointerCapture(e.pointerId); document.body.classList.add("dragging");
+  const mv = ev => {
+    const dx = ev.clientX - sx, dy = ev.clientY - sy;
+    let {left, top, width, height} = r;
+    if (dir.includes("e")) width = Math.min(innerWidth - left, r.width + dx);
+    if (dir.includes("s")) height = Math.min(innerHeight - top, r.height + dy);
+    if (dir.includes("w")) { left = Math.max(0, Math.min(r.right - MINW, r.left + dx)); width = r.right - left; }
+    if (dir.includes("n")) { top = Math.max(0, Math.min(r.bottom - MINH, r.top + dy)); height = r.bottom - top; }
+    Object.assign(win.style, {left:left+"px", top:top+"px", width:Math.max(MINW, width)+"px", height:Math.max(MINH, height)+"px"});
+  };
+  const upf = () => { hd.removeEventListener("pointermove", mv); hd.removeEventListener("pointerup", upf); document.body.classList.remove("dragging"); };
+  hd.addEventListener("pointermove", mv); hd.addEventListener("pointerup", upf);
+}));
+$("#winh").addEventListener("dblclick", e => { if (!e.target.closest("button")) $("#wmax").click(); });
+$("#wmax").onclick = () => { win.classList.toggle("max"); store.set("winmax", win.classList.contains("max")); drawZoom(); showSize(); };
+$("#wreset").onclick = () => { win.classList.remove("max"); store.set("winmax", false); resetWin(); drawZoom(); showSize(); };
+$("#wclose").onclick = dismissWin;
+scrim.onclick = dismissWin;
+$("#wprev").onclick = () => stepWin(-1);
+$("#wnext").onclick = () => stepWin(1);
+$("#det").addEventListener("click", e => {
+  const c = e.target.closest("[data-copy]");
+  if (c) { const v = c.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast(t("copied",{v})), () => toast(v)); return; }
+  const a = e.target.closest("[data-p]"); if (a) { stepTo(a.dataset.p); return; }
+  const pr = e.target.closest("[data-price-retry]");
+  if (pr) { const i = +pr.dataset.priceRetry; winParts[i].price = null; drawAn(i); startPart(i); return; }
+  const cq = e.target.closest("[data-copy-q]"); if (cq) { copyQuestion(+cq.dataset.copyQ, cq); return; }
+});
+document.addEventListener("keydown", e => {
+  if (win.hidden) return;
+  if (e.key === "Escape") { e.preventDefault(); dismissWin(); return; }
+  if (e.target.matches("input,select,textarea")) return;
+  if (e.key === "ArrowLeft") stepWin(-1);
+  else if (e.key === "ArrowRight") stepWin(1);
+});
+function toast(m, ms = 1400){ const el=$("#toast"); el.textContent=m; el.classList.add("show"); clearTimeout(el._h); el._h=setTimeout(()=>el.classList.remove("show"),ms); }
+
+/* ---------------- routing ----------------
+   #q=<tìm>  #n=<nút>  #d=<bản vẽ>  + &p=<bản vẽ>/<vị trí> hoặc &p=pn:<mã>  (cửa sổ linh kiện)
+   Mỗi lần mở linh kiện = 1 mục lịch sử; Back đóng cửa sổ / quay lại linh kiện trước. */
+let base = null;
+const scrollMemo = {};
+const hashOf = (b, p) => "#" + b + (p ? (b ? "&" : "") + "p=" + encodeURIComponent(p) : "");
+function parseHash(){
+  const sp = new URLSearchParams(location.hash.slice(1));
+  let d = sp.get("d"), p = sp.get("p");
+  if (d && d.includes("/")) { p = d; d = d.slice(0, d.indexOf("/")); }   // dạng cũ #d=12/5
+  const b = sp.has("q") ? "q=" + encodeURIComponent(sp.get("q")) : d !== null ? "d=" + d : sp.has("n") ? "n=" + sp.get("n") : "";
+  return {b, p};
+}
+function go(h){ if (location.hash.slice(1) === h) route(); else location.hash = h; }
+document.addEventListener("click", e => {
+  const g = e.target.closest("[data-go]"); if (g && !e.target.closest("#tree")) { e.preventDefault(); go(g.dataset.go); return; }
+  const o = e.target.closest("[data-open]"); if (o && !e.target.closest("a")) openPart(o.dataset.open);
+});
+function route(){
+  const {b, p} = parseHash();
+  if (b !== base){
+    if (base !== null){
+      const st = $("#stage");
+      scrollMemo[base] = {main:$("#main").scrollTop, sx:st ? st.scrollLeft : 0, sy:st ? st.scrollTop : 0, zoom};
+    }
+    if (cur) lastDrawIdx = cur.idx;
+    base = b;
+    const memo = scrollMemo[b];
+    if (memo && b.startsWith("d=")) { zoom = memo.zoom || 1; pendingStage = memo; } else if (b.startsWith("d=")) zoom = 1;
+    renderBase(b);
+    if (memo) requestAnimationFrame(() => { $("#main").scrollTop = memo.main; });
+    else { $("#main").scrollTop = 0; const c = document.querySelector(".card.last"); if (c && !b.startsWith("d=")) c.scrollIntoView({block:"center"}); }
+  }
+  if (p) openWin(p); else if (!win.hidden) closeWin();
+}
+function renderBase(b){
+  const i = b.indexOf("="), k = b.slice(0, i), v = decodeURIComponent(b.slice(i + 1));
+  if (k !== "q") { $("#q").value = ""; $("#qclr").hidden = true; }
+  if (k === "q") { $("#q").value = v; $("#qclr").hidden = !v; return showSearch(v); }
+  if (!C) { if (VEH.status === "ready") { $("#view").innerHTML = `<div class="empty">${t("noData")}</div>`; return; } return showPending(); }
+  if (k === "d" && drawings[+v]) return showDrawing(drawings[+v]);
+  if (k === "n" && nodes[v]) return showNode(nodes[v]);
+  showHome();
+}
+function openPart(p){
+  const depth = (parseHash().p ? ((history.state && history.state.depth) || 0) : 0) + 1;
+  history.pushState({depth}, "", hashOf(base, p));
+  route();
+}
+function stepTo(p){ history.replaceState(history.state, "", hashOf(base, p)); route(); }
+function stepWin(dir){
+  if (!wd || !wp || wp.startsWith("pn:")) return;
+  const ps = positions(wd), i = ps.indexOf(wpos) + dir;
+  if (ps[i] !== undefined) stepTo(wd.idx + "/" + ps[i]);
+}
+/* đóng cửa sổ (✕ / Esc / bấm ra ngoài) -> quay về trang trước khi mở các linh kiện */
+function dismissWin(){
+  const depth = (history.state && history.state.depth) || 0;
+  if (depth > 0 && parseHash().p) { history.go(-depth); return; }
+  history.replaceState(null, "", hashOf(base)); route();
+}
+
+/* ---------------- chữ tĩnh + đổi ngôn ngữ ---------------- */
+/* ---------------- vùng trên: mở rộng / thu gọn (nút ⌃⌄, kéo thanh dưới lên/xuống, nhấp đúp) ---------------- */
+let topCompact = !!store.get("topcompact", false);
+function setCompact(on){
+  topCompact = on; store.set("topcompact", on);
+  $("#top").classList.toggle("compact", on);
+  $("#ttgl").title = t(on ? "topExpand" : "topCollapse");
+  $("#ttgl").setAttribute("aria-expanded", String(!on));
+  $("#logo").title = on ? $("#meta").innerText : "";
+}
+$("#ttgl").onclick = () => setCompact(!topCompact);
+$("#tgrip").addEventListener("dblclick", () => setCompact(!topCompact));
+$("#tgrip").addEventListener("pointerdown", e => {
+  const g = e.currentTarget; let y0 = e.clientY;
+  g.setPointerCapture(e.pointerId); document.body.classList.add("dragging", "row");
+  const mv = ev => {
+    const dy = ev.clientY - y0;
+    if (dy < -24 && !topCompact) { setCompact(true); y0 = ev.clientY; }
+    else if (dy > 24 && topCompact) { setCompact(false); y0 = ev.clientY; }
+  };
+  const upf = () => { g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", upf); document.body.classList.remove("dragging", "row"); };
+  g.addEventListener("pointermove", mv); g.addEventListener("pointerup", upf);
+});
+// chiều cao vùng trên -> khung bản vẽ tự cao thêm khi thu gọn
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty("--toph", $("#top").offsetHeight + "px");
+  if (cur && $("#canvas")) applyZoom();
+}).observe($("#top"));
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && !e.target.matches("input,select,textarea") && win.hidden) { e.preventDefault(); $("#q").focus(); $("#q").select(); }
+});
+
+const engineOf = v => !v.engine ? "" : typeof v.engine === "string" ? v.engine : (v.engine[lang] || v.engine.en || "");
+function applyStatic(){
+  document.documentElement.lang = lang;
+  $("#sub").textContent = t("sub");
+  $("#sideh").textContent = t("categories");
+  $("#splitter").title = t("splitter");
+  $("#q").placeholder = C ? t("searchPh") : t("searchPhPending", {name:VEH.name});
+  $("#qclr").title = t("clear");
+  ["wprev","wnext","wreset","wmax","wclose"].forEach(id => $("#" + id).title = t(id));
+  document.querySelectorAll("#lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  $("#veh").innerHTML = VEHS.map(v => `<button type="button" class="${v.status === "ready" ? "ready" : ""}" data-veh="${esc(v.id)}" aria-pressed="${v.id === VEH.id}"
+      title="${esc(v.name + " · " + engineOf(v))}"><b>${esc(v.name.replace(/\s*4MATIC$/, ""))}<em>${esc(v.name.match(/\s*4MATIC$/) ? " 4MATIC" : "")}</em></b><span>${t(v.status === "ready" ? "vReady" : "vPending")}</span></button>`).join("");
+  $("#chips").innerHTML = C ? `<span>${t("examples")}</span>` + t("exampleQs").map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("") : "";
+  roots.forEach((r, i) => r.title = t(CATS[i].key));
+  document.title = t("docTitle", {name:VEH.name});
+  const date = C && C.delivery_date ? String(C.delivery_date).replace(/^(\d{4})(\d\d)(\d\d)$/, "$3/$2/$1") : "";
+  $("#tgrip").title = t("topGrip");
+  $("#meta").innerHTML = C ? t("meta", {name:esc(VEH.name + (engineOf(VEH) ? " · " + engineOf(VEH) : "")), vin:esc(C.vin), model:esc(C.model), date:esc(date), d:drawings.length, p:C.total_parts})
+                           : t("metaPending", {name:esc(VEH.name)});
+  setCompact(topCompact);
+}
+function setLang(l){
+  if (l === lang || !I18N[l]) return;
+  lang = l; store.set("lang", l);
+  applyStatic();
+  // vẽ lại màn hình hiện tại bằng ngôn ngữ mới, giữ vị trí cuộn, mức phóng và cửa sổ đang mở
+  const mainTop = $("#main").scrollTop, st = $("#stage");
+  if (st) pendingStage = {sx:st.scrollLeft, sy:st.scrollTop};
+  const det = document.querySelector("details.plist"); plistOpen = !!(det && det.open);
+  renderBase(base || "");
+  $("#main").scrollTop = mainTop;
+  if (wp) { const p = wp; wp = null; openWin(p); }
+}
+$("#lang").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) setLang(b.dataset.lang); });
+$("#veh").addEventListener("click", e => {
+  const b = e.target.closest("[data-veh]"); if (!b || b.dataset.veh === VEH.id) return;
+  store.set("veh", b.dataset.veh); location.href = location.pathname + "?v=" + encodeURIComponent(b.dataset.veh);
+});
+
+/* ---------------- init: nạp catalog của xe đang chọn ---------------- */
+const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
+(async function init(){
+  if (VEH.status === "ready" && VEH.catalog){
+    if (VEH.catalog_vi) await loadScript(VEH.catalog_vi);
+    await loadScript(VEH.catalog);
+    C = window.CATALOG || null; VI = window.CATALOG_VI || {};
+  }
+  if (C){
+    C.groups.forEach(g => build(g, roots[catOf(g)], "grp"));
+    roots.forEach(r => allDraws(r).forEach(d => { d.idx = drawings.length; drawings.push(d); }));
+    indexParts();
+  } else $("#app").classList.add("nosb");
+  applyStatic();
+  window.addEventListener("hashchange", route);
+  route();
+  document.body.dataset.ready = "1";
+})();
+</script>
+</body>
+</html>
