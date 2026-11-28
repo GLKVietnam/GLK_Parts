@@ -416,6 +416,8 @@ const I18N = {
     usedIn:"Also used in ({n})",
     noPartPos:"No part at this position applies to this vehicle (usually a reference to another drawing).",
     secPrice:"Reference prices · kfzteile24.de", priceLoading:"Looking up prices on kfzteile24…",
+    staticMissing:"The online version only has prices saved in advance, and this part number has none. Search kfzteile24 directly, or copy the question for an AI below.",
+    snapshotAt:"Prices saved on {at} (online version – may have changed).",
     priceSum:"{n} products fit this vehicle · {b} brands · {lo} – {hi}", priceSumAll:"{n} products · {b} brands · {lo} – {hi} (not filtered by vehicle)",
     vat:"incl. 19% VAT", fx:"1 EUR = {r} USD{d}",
     tier1:"Genuine / OE supplier", tier2:"Premium aftermarket", tier3:"Mid-range", tier4:"Economy",
@@ -477,6 +479,8 @@ const I18N = {
     usedIn:"Còn dùng ở ({n})",
     noPartPos:"Vị trí này không có linh kiện áp dụng cho xe này (thường là tham chiếu sang bản vẽ khác).",
     secPrice:"Giá tham chiếu · kfzteile24.de", priceLoading:"Đang tra giá trên kfzteile24…",
+    staticMissing:"Bản online chỉ có giá đã lưu sẵn, mã này chưa có. Tìm trực tiếp trên kfzteile24, hoặc copy câu hỏi cho AI bên dưới.",
+    snapshotAt:"Giá lưu lúc {at} (bản online – giá thực tế có thể đã thay đổi).",
     priceSum:"{n} sản phẩm hợp với xe · {b} hãng · {lo} – {hi}", priceSumAll:"{n} sản phẩm · {b} hãng · {lo} – {hi} (không lọc theo xe)",
     vat:"gồm VAT 19%", fx:"1 EUR = {r} USD{d}",
     tier1:"Chính hãng / nhà cung cấp OE", tier2:"Aftermarket cao cấp", tier3:"Tầm trung", tier4:"Phổ thông",
@@ -897,6 +901,13 @@ function closeWin(){
 
 /* ---------------- giá tham chiếu (qua server.py) ---------------- */
 const API = location.protocol.startsWith("http") ? "" : "http://127.0.0.1:8000";
+/* Bản online (GitHub Pages…): không có server.py -> chỉ dùng giá đã lưu sẵn trong data/prices.js (build_site.py) */
+const STATIC = location.protocol.startsWith("http") && !/^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+function staticPrice(x){
+  const S = (window.PRICES || {})[VEH.id] || {}, alt = replacementOf(x);
+  const r = S[x.pn_norm] || (alt && S[alt]);
+  return Promise.resolve(r ? Object.assign({snapshot:true}, r) : {missing:true});
+}
 const priceCache = new Map();
 const PRICE_TIMEOUT = window.GLK_PRICE_TIMEOUT || 75;   // giây (kiểm thử có thể đặt ngắn hơn)
 function apiGet(path, params){
@@ -923,6 +934,7 @@ function cached(map, key, refresh, mkp){
   return p;
 }
 const loadPrice = (x, refresh) => cached(priceCache, x.pn_norm, refresh, () => {
+  if (STATIC) return staticPrice(x);
   const q = {pn:x.pn_norm}, alt = replacementOf(x);
   if (alt) q.alt = alt; if (refresh) q.refresh = "1";
   return apiGet("/api/price", q);
@@ -1014,13 +1026,15 @@ function renderAn(P, i){
   const r = P.price;
   if (!r) return `<div class="blk"><div class="loading">${t("priceLoading")}&nbsp;<span data-since="${P.t0 || Date.now()}"></span></div>
     <div class="src">${ext(k24url(P.x.pn_norm), t("kfzSearch"))}</div></div>`;
-  const k = (!r.offline && r.sources.kfzteile24) || {}, ad = (!r.offline && r.sources.autodoc) || {};
+  const src = (!r.offline && r.sources) || {}, k = src.kfzteile24 || {}, ad = src.autodoc || {};
   const offers = k.offers || [], brands = [...(k.brands || [])].sort((a, b) => a.min_price_eur - b.min_price_eur);
   /* ---- nút copy câu hỏi để dán sang AI khác (luôn có; chưa có giá thì nhờ AI tự tìm hãng) */
   const gem = `<div class="blk gem"><div class="gem-row">
       <button class="btn on" data-copy-q="${i}">⧉ ${t("cpBtn")}</button>
       <div class="sm">${offers.length ? t("cpLead",{b:brands.length}) : t("cpLeadNone")}</div>
     </div></div>`;
+  if (r.missing) return `<div class="blk"><h4>${t("secPrice")}</h4><div class="sm">${t("staticMissing")}</div>
+    <div class="foot">${ext(k24url(P.x.pn_norm), t("kfzSearch"))}</div></div>` + gem;
   if (r.offline) return `<div class="blk"><h4>${t("secPrice")}</h4><div class="sm">${r.timeout ? t("priceTimeout",{s:PRICE_TIMEOUT}) : t("offline")}</div>
     <div class="foot"><button class="btn sm" data-price-retry="${i}">${t("retry")}</button>${ext(k24url(P.x.pn_norm), t("kfzSearch"))}</div></div>` + gem;
   const links = `<div class="src">${ext(k.url, t("kfzSearch"))}${ad.url?`${ext(ad.url, t("adSearch"))}<span class="sm">${t("adNote")}</span>`:""}</div>`;
@@ -1037,6 +1051,7 @@ function renderAn(P, i){
       <td class="sm">${ext(b.url, esc(b.article_no))}<br>${esc(avail(b.availability))}</td></tr>`).join("");
   const priceBlk = `<div class="blk"><h4>${t("secPrice")}</h4>
     <div class="sm">${t(r.ktypnr === "" ? "priceSumAll" : "priceSum",{n:offers.length, b:brands.length, lo:usd(Math.min(...ps)), hi:usd(Math.max(...ps))})} · ${t("vat")} · ${t("fx",{r:r.fx.eur_usd, d:r.fx.date?" ("+esc(r.fx.date)+")":""})}</div>
+    ${r.snapshot ? `<div class="sm">${t("snapshotAt",{at:esc(r.fetched_at)})} ${ext(k.url, t("kfzSearch"))}</div>` : ""}
     <div style="margin-top:10px;font-weight:650;font-size:13.5px">${t("brandTable",{n:brands.length})}</div>
     <div style="overflow-x:auto"><table class="btable bsum"><thead><tr><th>${t("thBrand")}</th><th class="r">${t("thFrom")}</th><th class="c">${t("thCount")}</th><th>${t("thCheapestItem")}</th></tr></thead>
       <tbody>${rows}</tbody></table></div></div>${gem}`;
@@ -1273,6 +1288,7 @@ const loadScript = src => new Promise(res => { const s = document.createElement(
     await loadScript(VEH.catalog);
     C = window.CATALOG || null; VI = window.CATALOG_VI || {};
   }
+  if (STATIC) await loadScript("data/prices.js");   // giá lưu sẵn cho bản online (có thể không có)
   if (C){
     C.groups.forEach(g => build(g, roots[catOf(g)], "grp"));
     roots.forEach(r => allDraws(r).forEach(d => { d.idx = drawings.length; drawings.push(d); }));
