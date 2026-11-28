@@ -281,6 +281,33 @@ details.used li{margin:2px 0}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:.2s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
 
+/* ---------- ủng hộ / quảng cáo ---------- */
+.sup{border:1px solid color-mix(in srgb,var(--hot) 45%,var(--line));background:var(--bg);color:var(--hot);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px;font-weight:600;flex:none;white-space:nowrap}
+.sup:hover{background:color-mix(in srgb,var(--hot) 10%,var(--bg))}
+.top.compact .sup{order:3;padding:4px 9px;font-size:12.5px}
+.top.compact .sup span{display:none}
+.adbox{margin:14px 6px 0;text-align:center}
+.adbox .adl{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px}
+.adbox ins[data-ad-status="unfilled"]{display:none!important}
+.wfoot{margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.wfoot a{color:var(--hot);cursor:pointer;font-weight:600}
+.dlg-bg{position:fixed;inset:0;z-index:70;background:rgba(15,22,30,.45);display:grid;place-items:center;padding:16px}
+.dlg-bg[hidden]{display:none}
+.dlg{background:var(--bg);border-radius:14px;box-shadow:var(--shadow);width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:20px 22px 22px;position:relative}
+.dlg h3{margin:0 30px 6px 0;font-size:19px}
+.dlg .x{position:absolute;right:10px;top:10px;border:0;background:none;font-size:18px;width:32px;height:32px;border-radius:7px;cursor:pointer;color:var(--muted)}
+.dlg .x:hover{background:var(--pill)}
+.dlg .lead{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.dlg .qr{display:block;width:min(260px,100%);margin:0 auto 6px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.dlg .scan{text-align:center;font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.dlg dl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;margin:0;align-items:center;font-size:14px}
+.dlg dt{color:var(--muted);font-size:13px}
+.dlg dd{margin:0;font-weight:600;word-break:break-all}
+.dlg .ways{display:flex;flex-direction:column;gap:12px}
+.dlg .way{border:1px solid var(--line);border-radius:11px;padding:12px 14px}
+.dlg .way h4{margin:0 0 8px;font-size:14px}
+.dlg .links{display:flex;flex-wrap:wrap;gap:8px}
+
 @media (max-width:900px){
   body{display:block;height:auto}
   .app{grid-template-columns:minmax(0,1fr)!important}
@@ -306,6 +333,7 @@ details.used li{margin:2px 0}
     <div><b>GLK Parts</b><span id="sub"></span></div>
   </div>
   <nav class="veh" id="veh"></nav>
+  <button type="button" class="sup" id="sup" hidden>♥ <span></span></button>
   <div class="lang" id="lang" role="group" aria-label="Language / Ngôn ngữ">
     <button type="button" data-lang="en">English</button><button type="button" data-lang="vi">Tiếng Việt</button>
   </div>
@@ -326,6 +354,7 @@ details.used li{margin:2px 0}
   <aside>
     <div class="side-h" id="sideh"></div>
     <div class="tree" id="tree"></div>
+    <div class="adbox" id="adside" hidden></div>
   </aside>
   <div class="splitter" id="splitter"></div>
   <main id="main"><div id="view"><div class="empty">…</div></div></main>
@@ -351,6 +380,7 @@ details.used li{margin:2px 0}
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="dlg-bg" id="dlgbg" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt" tabindex="-1" id="dlg"></div></div>
 
 <script src="data/vehicles.js"></script>
 <script>
@@ -432,6 +462,11 @@ const I18N = {
     kfzSearch:"Search on kfzteile24 ↗", adSearch:"Search on autodoc.de ↗", adNote:"(Autodoc blocks automated reading – open it to compare prices)",
     kfzError:"Error querying kfzteile24 ({e}). ", kfzNone:"No replacement product found on kfzteile24 for this number. ",
     cpBtn:"Copy question for AI", cpCopied:"Copied",
+    supBtn:"Support", supTitle:"Support GLK Parts",
+    supLead:"This tool is free. If it helped you, a small contribution keeps it running and pays for adding GLK 300 / GLK 220 CDI data.",
+    supBank:"Bank transfer (VietQR)", supScan:"Scan with any Vietnamese banking app", supBankName:"Bank", supAcc:"Account no.", supHolder:"Account holder",
+    supMsg:"Message", supMomo:"MoMo wallet", supPhone:"Phone", supOther:"Other ways", supThanks:"Thank you! ♥",
+    supWin:"Free tool – if it saved you time or money,", supWinLink:"support it ♥", adLabel:"Advertisement",
     cpLead:"Copies a ready-made question about this part and the {b} brands above. Paste it into any AI (ChatGPT, Gemini, Copilot…) to have it rate each brand against genuine Mercedes-Benz quality.",
     cpLeadNone:"No price list yet – copies a question asking an AI to find and rate equivalent brands for this OE number.",
     cpDone:"Question copied – paste it into your AI (Ctrl+V).", cpFail:"Could not copy to the clipboard in this browser.",
@@ -495,6 +530,11 @@ const I18N = {
     kfzSearch:"Tìm trên kfzteile24 ↗", adSearch:"Tìm trên autodoc.de ↗", adNote:"(Autodoc chặn đọc tự động – mở để so giá)",
     kfzError:"Lỗi khi tra kfzteile24 ({e}). ", kfzNone:"Không tìm thấy sản phẩm thay thế trên kfzteile24 cho mã này. ",
     cpBtn:"Copy câu hỏi cho AI", cpCopied:"Đã copy",
+    supBtn:"Ủng hộ", supTitle:"Ủng hộ GLK Parts",
+    supLead:"Ứng dụng miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ một chút để duy trì trang và bổ sung dữ liệu GLK 300 / GLK 220 CDI.",
+    supBank:"Chuyển khoản (VietQR)", supScan:"Quét bằng app ngân hàng bất kỳ", supBankName:"Ngân hàng", supAcc:"Số tài khoản", supHolder:"Chủ tài khoản",
+    supMsg:"Nội dung", supMomo:"Ví MoMo", supPhone:"Số điện thoại", supOther:"Cách khác", supThanks:"Cảm ơn bạn! ♥",
+    supWin:"Ứng dụng miễn phí – nếu giúp bạn tiết kiệm thời gian, tiền bạc,", supWinLink:"ủng hộ ♥", adLabel:"Quảng cáo",
     cpLead:"Copy câu hỏi soạn sẵn về linh kiện này và {b} hãng ở trên. Dán vào AI bạn dùng (ChatGPT, Gemini, Copilot…) để nhờ đánh giá từng hãng so với hàng chính hãng Mercedes-Benz.",
     cpLeadNone:"Chưa có bảng giá – copy câu hỏi nhờ AI tự tìm và đánh giá các hãng tương đương mã OE này.",
     cpDone:"Đã copy câu hỏi – dán vào AI bạn dùng (Ctrl+V).", cpFail:"Trình duyệt không cho copy vào clipboard.",
@@ -891,6 +931,7 @@ function openWin(p){
       <div class="an" id="an-${i}"></div>
     </section>`;
   }).join("") : `<div class="pi"><div class="inf">${t("noPartPos")}</div></div>`;
+  $("#det").appendChild(winFoot());
   $("#det").scrollTop = 0;
   winToken = {}; winParts = parts.map(x => ({x, price:null}));
   winParts.forEach((_, i) => { drawAn(i); startPart(i); });
@@ -1028,7 +1069,7 @@ const TIER = n => `<span class="tag t${n}">${t("tier" + n)}</span>`;
 const usd = v => v == null ? "—" : "$" + Number(v).toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2});
 const eur = v => v == null ? "" : "€" + Number(v).toLocaleString("de-DE", {minimumFractionDigits:2, maximumFractionDigits:2});
 const avail = s => t("avail").reduce((a, [re, to]) => a.replace(re, to), String(s || ""));
-const ext = (url, label) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : "";
+const ext = (url, label) => url ? `<a href="${esc(aff(url))}" target="_blank" rel="noopener sponsored">${label}</a>` : "";
 function renderAn(P, i){
   const r = P.price;
   if (!r) return `<div class="blk"><div class="loading">${t("priceLoading")}&nbsp;<span data-since="${P.t0 || Date.now()}"></span></div>
@@ -1268,6 +1309,7 @@ function applyStatic(){
   $("#meta").innerHTML = C ? t("meta", {name:esc(VEH.name + (engineOf(VEH) ? " · " + engineOf(VEH) : "")), vin:esc(C.vin), model:esc(C.model), date:esc(date), d:drawings.length, p:C.total_parts})
                            : t("metaPending", {name:esc(VEH.name)});
   setCompact(topCompact);
+  setupMoney();
 }
 function setLang(l){
   if (l === lang || !I18N[l]) return;
@@ -1287,6 +1329,83 @@ $("#veh").addEventListener("click", e => {
   store.set("veh", b.dataset.veh); location.href = location.pathname + "?v=" + encodeURIComponent(b.dataset.veh);
 });
 
+/* ---------------- ủng hộ, quảng cáo, link tiếp thị (cấu hình trong data/config.js) ---------------- */
+const CFG = () => window.SITE_CONFIG || {};
+const DON = () => CFG().donate || {};
+const hasDonate = () => { const d = DON(), q = d.vietqr || {}; return !!((q.bank && q.account) || d.momo || (d.links || []).some(l => l && l.url)); };
+/* link kfzteile24 -> link tiếp thị (affiliate): mẫu có {url} (vd. AWIN), hoặc tham số nối thêm vào link */
+function aff(url){
+  const tpl = ((CFG().affiliate || {}).kfzteile24 || "").trim();
+  if (!tpl || !/^https?:\/\/(www\.)?kfzteile24\.de\//.test(url)) return url;
+  if (tpl.includes("{url}")) return tpl.replace("{url}", encodeURIComponent(url));
+  return url + (url.includes("?") ? "&" : "?") + tpl.replace(/^[?&]/, "");
+}
+/* quảng cáo Google AdSense: chỉ trên bản online (AdSense không chạy trên máy mình) */
+const ADS = () => { const a = CFG().ads || {}; return /^ca-pub-\d+$/.test(a.adsense_client || "") && (STATIC || a.test) ? a : null; };
+let adsLoaded = false;
+function adUnit(slot){
+  const a = ADS(); if (!a || !slot) return null;
+  if (!adsLoaded){
+    adsLoaded = true;
+    const s = document.createElement("script"); s.async = true; s.crossOrigin = "anonymous";
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + a.adsense_client;
+    document.head.appendChild(s);
+  }
+  const box = document.createElement("div"); box.className = "adbox";
+  box.innerHTML = `<div class="adl">${t("adLabel")}</div><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(a.adsense_client)}" data-ad-slot="${esc(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+  box._push = () => { if (box._done) return; box._done = true; try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {} };
+  return box;
+}
+let adSide = null, adWin = null;
+function setupMoney(){
+  $("#sup").hidden = !hasDonate();
+  $("#sup span").textContent = t("supBtn"); $("#sup").title = t("supTitle");
+  const a = ADS();
+  if (a && !adSide && C){ adSide = adUnit(a.slot_side); if (adSide) { $("#adside").replaceWith(adSide); adSide.id = "adside"; adSide._push(); } }
+  if (adSide) adSide.querySelector(".adl").textContent = t("adLabel");
+}
+/* cuối cửa sổ linh kiện: dòng mời ủng hộ + 1 quảng cáo (giữ nguyên khung quảng cáo khi chuyển linh kiện) */
+function winFoot(){
+  const f = document.createElement("div"); f.className = "wfoot";
+  if (hasDonate()) f.innerHTML = `${t("supWin")} <a data-sup>${t("supWinLink")}</a>`;
+  const a = ADS();
+  if (a && !adWin) adWin = adUnit(a.slot_window);
+  if (adWin) { adWin.querySelector(".adl").textContent = t("adLabel"); f.appendChild(adWin); requestAnimationFrame(adWin._push); }
+  return f;
+}
+function openDonate(){
+  const d = DON(), q = d.vietqr || {}, note = d.note || "GLK Parts";
+  const cp = v => `<button class="btn sm" data-copy="${esc(v)}">${t("copy")}</button>`;
+  const ways = [];
+  if (q.bank && q.account){
+    const img = `https://img.vietqr.io/image/${encodeURIComponent(q.bank)}-${encodeURIComponent(q.account)}-${q.template || "compact2"}.png?addInfo=${encodeURIComponent(note)}${q.name ? "&accountName=" + encodeURIComponent(q.name) : ""}`;
+    ways.push(`<div class="way"><h4>${t("supBank")}</h4><img class="qr" alt="VietQR" src="${esc(img)}"><div class="scan">${t("supScan")}</div>
+      <dl><dt>${t("supBankName")}</dt><dd>${esc(q.bank_label || q.bank)}</dd><span></span>
+      <dt>${t("supAcc")}</dt><dd class="mono">${esc(q.account)}</dd>${cp(q.account)}
+      ${q.name ? `<dt>${t("supHolder")}</dt><dd>${esc(q.name)}</dd><span></span>` : ""}
+      <dt>${t("supMsg")}</dt><dd>${esc(note)}</dd>${cp(note)}</dl></div>`);
+  }
+  if (d.momo){
+    ways.push(/^https?:/.test(d.momo) ? `<div class="way"><h4>${t("supMomo")}</h4><div class="links"><a class="btn on" href="${esc(d.momo)}" target="_blank" rel="noopener">MoMo ↗</a></div></div>`
+      : `<div class="way"><h4>${t("supMomo")}</h4><dl><dt>${t("supPhone")}</dt><dd class="mono">${esc(d.momo)}</dd>${cp(d.momo)}</dl></div>`);
+  }
+  const links = (d.links || []).filter(l => l && l.url);
+  if (links.length) ways.push(`<div class="way"><h4>${t("supOther")}</h4><div class="links">${links.map(l =>
+    `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url)} ↗</a>`).join("")}</div></div>`);
+  $("#dlg").innerHTML = `<button class="x" data-dlg-x title="${t("wclose")}">✕</button><h3 id="dlgt">${t("supTitle")}</h3>
+    <p class="lead">${esc(d["message_" + lang] || t("supLead"))}</p><div class="ways">${ways.join("")}</div>`;
+  $("#dlgbg").hidden = false; $("#dlg").focus();
+}
+const closeDonate = () => { $("#dlgbg").hidden = true; };
+$("#sup").onclick = openDonate;
+$("#det").addEventListener("click", e => { if (e.target.closest("[data-sup]")) openDonate(); });
+$("#dlgbg").addEventListener("click", e => {
+  if (e.target === e.currentTarget || e.target.closest("[data-dlg-x]")) return closeDonate();
+  const c = e.target.closest("[data-copy]");
+  if (c) copyText(c.dataset.copy).then(ok => toast(ok ? t("copied", {v:c.dataset.copy}) : t("cpFail")));
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#dlgbg").hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeDonate(); } }, true);
+
 /* ---------------- init: nạp catalog của xe đang chọn ---------------- */
 const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
 (async function init(){
@@ -1296,6 +1415,7 @@ const loadScript = src => new Promise(res => { const s = document.createElement(
     C = window.CATALOG || null; VI = window.CATALOG_VI || {};
   }
   if (STATIC) await loadScript(dpath("data/prices.js"));   // giá lưu sẵn cho bản online (có thể không có)
+  await loadScript(dpath("data/config.js"));              // ủng hộ / quảng cáo / affiliate (có thể không có)
   if (C){
     C.groups.forEach(g => build(g, roots[catOf(g)], "grp"));
     roots.forEach(r => allDraws(r).forEach(d => { d.idx = drawings.length; drawings.push(d); }));
