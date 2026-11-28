@@ -354,7 +354,14 @@ details.used li{margin:2px 0}
 
 <script src="data/vehicles.js"></script>
 <script>
+/* Tải lên bằng trang web GitHub đôi khi làm mất thư mục (mọi file nằm cùng chỗ với index.html) -> thử tìm ở đó */
+window.FLAT = !window.VEHICLES;
+if (FLAT) document.write('<script src="vehicles.js"><\/script>');
+</script>
+<script>
 const $ = s => document.querySelector(s);
+/* đường dẫn file dữ liệu: "data/images/x.png" -> "x.png" khi các file nằm phẳng */
+const dpath = p => FLAT && p ? p.replace(/^(data\/)?(images\/|[^/]+\/)?/, "") : p;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const fix = s => String(s ?? "").replace(/\\'/g, "'");
 const normPos = p => /^\d+$/.test(String(p).trim()) ? String(+p) : String(p).trim();
@@ -557,7 +564,7 @@ function build(src, parent, type){
 }
 function allDraws(n){ return n.draws.concat(...n.kids.map(allDraws)); }
 function pathOf(n){ const p=[]; while(n){p.unshift(n); n=n.parent} return p; }
-const imgSrc = p => p.image ? "data/"+p.image : p.image_url;
+const imgSrc = p => p.image ? dpath("data/"+p.image) : p.image_url;
 function indexParts(){
   drawings.forEach(d => d.page.parts.forEach(x => {
     let e = PN.get(x.pn_norm);
@@ -1284,11 +1291,11 @@ $("#veh").addEventListener("click", e => {
 const loadScript = src => new Promise(res => { const s = document.createElement("script"); s.src = src; s.onload = () => res(true); s.onerror = () => res(false); document.head.appendChild(s); });
 (async function init(){
   if (VEH.status === "ready" && VEH.catalog){
-    if (VEH.catalog_vi) await loadScript(VEH.catalog_vi);
-    await loadScript(VEH.catalog);
+    if (VEH.catalog_vi) await loadScript(dpath(VEH.catalog_vi));
+    await loadScript(dpath(VEH.catalog));
     C = window.CATALOG || null; VI = window.CATALOG_VI || {};
   }
-  if (STATIC) await loadScript("data/prices.js");   // giá lưu sẵn cho bản online (có thể không có)
+  if (STATIC) await loadScript(dpath("data/prices.js"));   // giá lưu sẵn cho bản online (có thể không có)
   if (C){
     C.groups.forEach(g => build(g, roots[catOf(g)], "grp"));
     roots.forEach(r => allDraws(r).forEach(d => { d.idx = drawings.length; drawings.push(d); }));
