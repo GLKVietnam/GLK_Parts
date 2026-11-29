@@ -163,6 +163,17 @@ class PriceService:
                     pass
             img = a.select_one(".art-thumbnail img")
             days, pen = avail_info(av_code, av_text)
+            # giá niêm yết của hãng (UVP) và % thấp hơn UVP – kfzteile24 hiện thường xuyên, không phải đợt giảm giá
+            uvp = uvp_pct = None
+            u = a.select_one(".art-uvp")
+            if u:
+                g = u.select_one(".priceTypeGross")
+                try:
+                    uvp = float(g.get_text(strip=True).replace(".", "").replace(",", ".")) if g else None
+                except ValueError:
+                    uvp = None
+                m = re.search(r"-\s*(\d+)\s*%", u.get_text(" "))
+                uvp_pct = int(m.group(1)) if m else None
             offers.append({
                 "shop": "kfzteile24",
                 "brand": j.get("brand"),
@@ -170,6 +181,8 @@ class PriceService:
                 "name": j.get("name"),
                 "category": j.get("category"),
                 "price_eur": price,
+                "uvp_eur": uvp,
+                "uvp_pct": uvp_pct,
                 "fits_vehicle": "mismatch" not in (a.get("class") or []),
                 "oe_match": "Original-Ersatzteil-Nummer" in crit,
                 "restrictions": re.sub(r"^.*?Fahrzeug:\s*", "", crit.split(" | ", 1)[1]) if " | " in crit else "",

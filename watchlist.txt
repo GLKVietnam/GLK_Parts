@@ -1,0 +1,7 @@
+# Mã phụ tùng theo dõi giá mỗi ngày (mỗi dòng 1 mã, dòng bắt đầu bằng # bị bỏ qua)
+A2184700994
+A0074206120
+A2043200331
+A2043308111
+A2043308211
+A2043308011
