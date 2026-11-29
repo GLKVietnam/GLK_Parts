@@ -1,0 +1,58 @@
+# GLK Parts – quét giá kfzteile24 mỗi ngày, gửi email khi có đợt giảm giá (price_watch.py)
+# Cần 3 Secrets trong repo (Settings -> Secrets and variables -> Actions):
+#   WATCH_SMTP_USER      địa chỉ Gmail dùng để gửi
+#   WATCH_SMTP_PASSWORD  mật khẩu ứng dụng Gmail (16 ký tự)
+#   WATCH_TO             địa chỉ nhận thông báo
+name: Price watch
+
+on:
+  schedule:
+    - cron: "0 1 * * *"        # 01:00 UTC = 08:00 giờ Việt Nam (GitHub có thể chạy trễ 15–60 phút)
+  workflow_dispatch:            # nút "Run workflow" để chạy tay
+    inputs:
+      mode:
+        description: "scan = quét giá · test-email = chỉ gửi 1 email thử"
+        type: choice
+        options: [scan, test-email]
+        default: scan
+
+permissions:
+  contents: write               # để lưu lịch sử giá vào repo
+
+concurrency: price-watch
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests beautifulsoup4
+
+      - name: Quét giá
+        env:
+          WATCH_TO: ${{ secrets.WATCH_TO }}
+          WATCH_SMTP_USER: ${{ secrets.WATCH_SMTP_USER }}
+          WATCH_SMTP_PASSWORD: ${{ secrets.WATCH_SMTP_PASSWORD }}
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "test-email" ]; then
+            python price_watch.py --test-email
+          else
+            python price_watch.py
+          fi
+
+      - name: Lưu lịch sử giá
+        if: github.event.inputs.mode != 'test-email'
+        run: |
+          [ -f data/price_history.json ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add -f data/price_history.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Lịch sử giá $(date -u +%F)"
+          git push
