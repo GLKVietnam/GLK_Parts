@@ -21,7 +21,7 @@
      "uvp_pct": 61
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2184700994"
   },
   "A0074206120": {
@@ -127,7 +127,7 @@
      "uvp_pct": 65
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A0074206120"
   },
   "A2043200331": {
@@ -205,7 +205,7 @@
      "uvp_pct": null
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043200331"
   },
   "A2043308111": {
@@ -355,7 +355,7 @@
      "uvp_pct": null
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308111"
   },
   "A2043308211": {
@@ -523,7 +523,7 @@
      "uvp_pct": null
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308211"
   },
   "A2043308011": {
@@ -684,10 +684,10 @@
      "uvp_pct": 66
     }
    },
-   "last_scan": "2026-12-08",
+   "last_scan": "2026-12-09",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308011"
   }
  },
  "fail_days": 0,
- "last_run": "2026-12-08 11:29"
+ "last_run": "2026-12-09 12:11"
 }
