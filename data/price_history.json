@@ -12,7 +12,8 @@
       "2026-12-04": 96.58,
       "2026-12-05": 96.58,
       "2026-12-06": 96.58,
-      "2026-12-07": 96.58
+      "2026-12-07": 96.58,
+      "2026-12-10": 96.58
      },
      "name": "Tankgeber",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2184700994%2312&search=1920-110832",
@@ -21,7 +22,7 @@
      "uvp_pct": 61
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2184700994"
   },
   "A0074206120": {
@@ -36,13 +37,14 @@
       "2026-12-04": 24.29,
       "2026-12-05": 24.29,
       "2026-12-06": 24.29,
-      "2026-12-07": 24.29
+      "2026-12-07": 24.29,
+      "2026-12-10": 23.32
      },
      "name": "Bremsbelagsatz, Scheibenbremse",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA0074206120%236&search=1410-16625",
      "availability": "VERSAND HEUTE Sofort lieferbar",
      "uvp_eur": 85.8,
-     "uvp_pct": 71
+     "uvp_pct": 72
     },
     "ATE|13.0460-7257.2": {
      "brand": "ATE",
@@ -67,13 +69,14 @@
       "2026-12-04": 45.68,
       "2026-12-05": 45.68,
       "2026-12-06": 45.68,
-      "2026-12-07": 45.68
+      "2026-12-07": 45.68,
+      "2026-12-10": 47.51
      },
      "name": "Bremsbelagsatz, Scheibenbremse \"ATE Ceramic\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA0074206120%234&search=1410-17321",
      "availability": "VERSAND HEUTE Sofort lieferbar",
      "uvp_eur": 92.69,
-     "uvp_pct": 50
+     "uvp_pct": 48
     },
     "Brembo|P 50 104": {
      "brand": "Brembo",
@@ -85,7 +88,8 @@
       "2026-12-04": 23.62,
       "2026-12-05": 23.62,
       "2026-12-06": 23.62,
-      "2026-12-07": 23.62
+      "2026-12-07": 23.62,
+      "2026-12-10": 23.62
      },
      "name": "Bremsbelagsatz, Scheibenbremse \"PRIME LINE\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA0074206120%238&search=1410-35000",
@@ -103,7 +107,8 @@
       "2026-12-04": 21.2,
       "2026-12-05": 21.2,
       "2026-12-06": 21.2,
-      "2026-12-07": 21.2
+      "2026-12-07": 21.2,
+      "2026-12-10": 21.2
      },
      "name": "Bremsbelagsatz, Scheibenbremse",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA0074206120%2317&search=1410-15312",
@@ -118,7 +123,8 @@
       "2026-12-04": 30.19,
       "2026-12-05": 30.19,
       "2026-12-06": 30.19,
-      "2026-12-07": 30.19
+      "2026-12-07": 30.19,
+      "2026-12-10": 30.19
      },
      "name": "Bremsbelagsatz, Scheibenbremse \"COTEC\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA0074206120%2351&search=1410-119891",
@@ -127,7 +133,7 @@
      "uvp_pct": 65
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A0074206120"
   },
   "A2043200331": {
@@ -203,9 +209,57 @@
      "availability": "VERSAND HEUTE Sofort lieferbar",
      "uvp_eur": null,
      "uvp_pct": null
+    },
+    "Bilstein|24-196918": {
+     "brand": "Bilstein",
+     "article_no": "24-196918",
+     "prices": {
+      "2026-12-10": 86.92
+     },
+     "name": "Stoßdämpfer \"BILSTEIN - B4 Serienersatz\"",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043200331%2313&search=1550-110113",
+     "availability": "Lieferzeit: 2-3 Werktage",
+     "uvp_eur": 184.0,
+     "uvp_pct": 52
+    },
+    "KYB|5530001": {
+     "brand": "KYB",
+     "article_no": "5530001",
+     "prices": {
+      "2026-12-10": 94.29
+     },
+     "name": "Stoßdämpfer \"Gas A Just\"",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043200331%2317&search=1550-135126",
+     "availability": "Lieferzeit: 2-3 Werktage",
+     "uvp_eur": 213.69,
+     "uvp_pct": 55
+    },
+    "ABAKUS|232-02-303": {
+     "brand": "ABAKUS",
+     "article_no": "232-02-303",
+     "prices": {
+      "2026-12-10": 20.65
+     },
+     "name": "Stoßdämpfer",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043200331%2312&search=1550-9812563",
+     "availability": "Lieferzeit: 2-3 Werktage",
+     "uvp_eur": null,
+     "uvp_pct": null
+    },
+    "GSP|32465830": {
+     "brand": "GSP",
+     "article_no": "32465830",
+     "prices": {
+      "2026-12-10": 28.86
+     },
+     "name": "Stoßdämpfer",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043200331%2316&search=1550-8148644",
+     "availability": "Lieferzeit: 2-3 Werktage",
+     "uvp_eur": null,
+     "uvp_pct": null
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043200331"
   },
   "A2043308111": {
@@ -220,7 +274,8 @@
       "2026-12-04": 116.74,
       "2026-12-05": 116.74,
       "2026-12-06": 116.74,
-      "2026-12-07": 116.74
+      "2026-12-07": 116.74,
+      "2026-12-10": 116.74
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2320&search=1570-132336",
@@ -238,7 +293,8 @@
       "2026-12-04": 88.12,
       "2026-12-05": 88.12,
       "2026-12-06": 88.12,
-      "2026-12-07": 88.12
+      "2026-12-07": 88.12,
+      "2026-12-10": 88.12
      },
      "name": "Lenker, Radaufhängung \"ProKit\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2315&search=1570-328705",
@@ -256,7 +312,8 @@
       "2026-12-04": 90.17,
       "2026-12-05": 90.17,
       "2026-12-06": 90.17,
-      "2026-12-07": 90.17
+      "2026-12-07": 90.17,
+      "2026-12-10": 90.17
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2314&search=1570-203218",
@@ -274,7 +331,8 @@
       "2026-12-04": 54.18,
       "2026-12-05": 54.18,
       "2026-12-06": 54.18,
-      "2026-12-07": 54.18
+      "2026-12-07": 54.18,
+      "2026-12-10": 54.18
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2341&search=1570-141845",
@@ -310,7 +368,8 @@
       "2026-12-04": 59.52,
       "2026-12-05": 59.52,
       "2026-12-06": 59.52,
-      "2026-12-07": 59.52
+      "2026-12-07": 59.52,
+      "2026-12-10": 58.33
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2318&search=1570-8921661",
@@ -328,7 +387,8 @@
       "2026-12-04": 64.12,
       "2026-12-05": 64.12,
       "2026-12-06": 64.12,
-      "2026-12-07": 64.12
+      "2026-12-07": 64.12,
+      "2026-12-10": 64.12
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%239&search=1570-9027145",
@@ -346,16 +406,29 @@
       "2026-12-04": 60.08,
       "2026-12-05": 60.08,
       "2026-12-06": 60.08,
-      "2026-12-07": 60.08
+      "2026-12-07": 60.08,
+      "2026-12-10": 58.88
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2329&search=1570-373350",
      "availability": "Lieferzeit: 2-3 Werktage",
      "uvp_eur": null,
      "uvp_pct": null
+    },
+    "f.becker|21110752": {
+     "brand": "f.becker",
+     "article_no": "21110752",
+     "prices": {
+      "2026-12-10": 48.56
+     },
+     "name": "Lenker, Radaufhängung",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308111%2310&search=1570-286808",
+     "availability": "VERSAND HEUTE Sofort lieferbar",
+     "uvp_eur": 133.61,
+     "uvp_pct": 63
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308111"
   },
   "A2043308211": {
@@ -370,7 +443,8 @@
       "2026-12-04": 115.88,
       "2026-12-05": 115.88,
       "2026-12-06": 115.88,
-      "2026-12-07": 115.88
+      "2026-12-07": 115.88,
+      "2026-12-10": 115.88
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2320&search=1570-157283",
@@ -388,7 +462,8 @@
       "2026-12-04": 89.38,
       "2026-12-05": 89.38,
       "2026-12-06": 89.38,
-      "2026-12-07": 89.38
+      "2026-12-07": 89.38,
+      "2026-12-10": 89.38
      },
      "name": "Lenker, Radaufhängung \"ProKit\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2315&search=1570-328690",
@@ -406,7 +481,8 @@
       "2026-12-04": 91.88,
       "2026-12-05": 91.88,
       "2026-12-06": 91.88,
-      "2026-12-07": 91.88
+      "2026-12-07": 91.88,
+      "2026-12-10": 91.88
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2314&search=1570-203217",
@@ -424,7 +500,8 @@
       "2026-12-04": 54.18,
       "2026-12-05": 54.18,
       "2026-12-06": 54.18,
-      "2026-12-07": 54.18
+      "2026-12-07": 54.18,
+      "2026-12-10": 54.18
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2341&search=1570-141846",
@@ -460,7 +537,8 @@
       "2026-12-04": 59.52,
       "2026-12-05": 59.52,
       "2026-12-06": 59.52,
-      "2026-12-07": 59.52
+      "2026-12-07": 59.52,
+      "2026-12-10": 58.33
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2318&search=1570-8929620",
@@ -478,7 +556,8 @@
       "2026-12-04": 64.24,
       "2026-12-05": 64.24,
       "2026-12-06": 64.24,
-      "2026-12-07": 64.24
+      "2026-12-07": 64.24,
+      "2026-12-10": 64.24
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%239&search=1570-8996974",
@@ -496,7 +575,8 @@
       "2026-12-04": 51.55,
       "2026-12-05": 51.55,
       "2026-12-06": 51.55,
-      "2026-12-07": 51.55
+      "2026-12-07": 51.55,
+      "2026-12-10": 51.55
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2317&search=1570-6596162",
@@ -514,16 +594,29 @@
       "2026-12-04": 61.11,
       "2026-12-05": 61.11,
       "2026-12-06": 61.11,
-      "2026-12-07": 61.11
+      "2026-12-07": 61.11,
+      "2026-12-10": 59.89
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2329&search=1570-373351",
      "availability": "Lieferzeit: 2-3 Werktage",
      "uvp_eur": null,
      "uvp_pct": null
+    },
+    "f.becker|21110753": {
+     "brand": "f.becker",
+     "article_no": "21110753",
+     "prices": {
+      "2026-12-10": 46.83
+     },
+     "name": "Lenker, Radaufhängung",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308211%2310&search=1570-286809",
+     "availability": "VERSAND HEUTE Sofort lieferbar",
+     "uvp_eur": 133.61,
+     "uvp_pct": 64
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308211"
   },
   "A2043308011": {
@@ -556,7 +649,8 @@
       "2026-12-04": 109.42,
       "2026-12-05": 109.42,
       "2026-12-06": 109.42,
-      "2026-12-07": 109.42
+      "2026-12-07": 109.42,
+      "2026-12-10": 109.42
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2329&search=1570-91110129",
@@ -574,7 +668,8 @@
       "2026-12-04": 70.03,
       "2026-12-05": 70.03,
       "2026-12-06": 70.03,
-      "2026-12-07": 70.03
+      "2026-12-07": 70.03,
+      "2026-12-10": 70.03
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2324&search=1570-379739",
@@ -592,7 +687,8 @@
       "2026-12-04": 65.09,
       "2026-12-05": 65.09,
       "2026-12-06": 65.09,
-      "2026-12-07": 65.09
+      "2026-12-07": 65.09,
+      "2026-12-10": 65.09
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2335&search=1570-91107177",
@@ -622,7 +718,8 @@
       "2026-12-04": 66.82,
       "2026-12-05": 66.82,
       "2026-12-06": 66.82,
-      "2026-12-07": 66.82
+      "2026-12-07": 66.82,
+      "2026-12-10": 66.82
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2343&search=1570-228938",
@@ -640,7 +737,8 @@
       "2026-12-04": 48.14,
       "2026-12-05": 48.14,
       "2026-12-06": 48.14,
-      "2026-12-07": 48.14
+      "2026-12-07": 48.14,
+      "2026-12-10": 48.14
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2317&search=1570-161825",
@@ -658,7 +756,8 @@
       "2026-12-04": 40.86,
       "2026-12-05": 40.86,
       "2026-12-06": 40.86,
-      "2026-12-07": 40.86
+      "2026-12-07": 40.86,
+      "2026-12-10": 40.04
      },
      "name": "Lenker, Radaufhängung",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2337&search=1570-373348",
@@ -675,19 +774,32 @@
       "2026-12-04": 81.37,
       "2026-12-05": 81.37,
       "2026-12-06": 81.37,
-      "2026-12-07": 81.37
+      "2026-12-07": 81.37,
+      "2026-12-10": 81.37
      },
      "name": "Lenker, Radaufhängung \"MEYLE-ORIGINAL: True to OE.\"",
      "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2334&search=1570-91107609",
      "availability": "VERSAND HEUTE Sofort lieferbar",
      "uvp_eur": 239.35,
      "uvp_pct": 66
+    },
+    "f.becker|21110973": {
+     "brand": "f.becker",
+     "article_no": "21110973",
+     "prices": {
+      "2026-12-10": 36.37
+     },
+     "name": "Lenker, Radaufhängung",
+     "url": "https://www.kfzteile24.de/artikeldetails?ktypnr=21140&returnTo=rm%3DarticleSearch%26ktypnr%3D21140%26search%3DA2043308011%2323&search=1570-287028",
+     "availability": "VERSAND HEUTE Sofort lieferbar",
+     "uvp_eur": 138.24,
+     "uvp_pct": 73
     }
    },
-   "last_scan": "2026-12-09",
+   "last_scan": "2026-12-10",
    "search_url": "https://www.kfzteile24.de/artikelsuche?ktypnr=21140&search=A2043308011"
   }
  },
  "fail_days": 0,
- "last_run": "2026-12-09 12:11"
+ "last_run": "2026-12-10 14:56"
 }
